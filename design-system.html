@@ -1,0 +1,650 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vejer Properties &middot; Design System</title>
+  <meta name="description" content="Visual foundations, responsive patterns and reusable BEM components for Vejer Properties.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body class="ds-body">
+
+<!-- Shared SVG sprite: logo + 13 functional outline icons -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo-mark" viewBox="0 0 720.63 244.49">
+    <g fill="currentColor" fill-rule="evenodd">
+      <path d="M719.9,86.96s-17.7,14.3-56.4-6.4c-30.9-16.5-63.2,11.2-68.3,15.1-5,4,29.2-20.8,59.3-8.7C684.6,99.06,707.7,104.26,719.9,86.96Z"/>
+      <path d="M387.6,137.06s24.7-32.6,65.5-21.5c56.7,15.4,69.5,38,130.6-.3,44.6-28,65.8-10.8,73.7-6.5,1.6.9,2.2,1.3,2,1.4-9.9-4.7-27.6-5-35.2-4.1-27.3,3.1-52.2,42.4-98,42.9-21.5.3-32.5-5.2-47.2-11.3C447.7,124.86,432.5,112.96,387.6,137.06Z"/>
+      <path d="M648.4,123.66s-23.1-16.6-58.3,21.9c0,0,13.9-10.5,30.6-11.7C634.3,133.06,640.2,131.26,648.4,123.66Z"/>
+      <path d="M592.1,44.56s-.8,98.5-115,61.4c0,0,43.5,27.3,78.6,10.1,46.5-22.9,44.6-67.5,39.8-74.9C590.7,33.86,592.1,44.56,592.1,44.56Z"/>
+    </g>
+    <path fill="#E4A959" d="M569.7,48.16c-.4,25.9-21.6,46.6-47.5,46.2s-46.6-21.6-46.2-47.5S497.6.26,523.5.66C549.4,1.06,570.1,22.26,569.7,48.16Z"/>
+    <g fill="currentColor">
+      <polygon points="59.18 141.39 100.75 44.31 93.98 44.31 59.41 125.3 24.84 44.31 9.34 44.31 50.91 141.39 59.18 141.39"/>
+      <path d="M136.12,70.39c-19.410,0-35.15,13.03-35.15,36.33s15.16,36.34,37.1,36.34c12.06,0,20.67-3.47,29.17-11.38l-2.870-5.540h-1.5c-5.620,6.930-15.620,10.680-24.800,10.680-15.050,0-22.740-9.020-22.740-22.750v-5.550h55.120v-1.8C170.45,83.42,155.41,70.39,136.12,70.39ZM156.67,102.28h-41.34v-2.08c0-16.08,8.61-23.57,20.9-23.57s20.44,7.49,20.44,23.57V102.28Z"/>
+      <path d="M196.86,62.06c4.48,0,7.69-3.88,7.69-9.15s-3.21-9.29-7.69-9.29-7.58,3.88-7.58,9.29S192.49,62.06,196.86,62.06Z"/>
+      <path d="M203.86,144.03v-71.98h-13.89v74.34c0,11.78-1.950,14-7.350,14-1.260,0-2.070,0-3.910-.27l-.69,6.1q1.9.41,4.48.41C195.37,166.63,203.86,159.42,203.86,144.03Z"/>
+      <path d="M260.48,143.06c12.05,0,20.67-3.47,29.16-11.38l-2.87-5.54h-1.49c-5.63,6.93-15.62,10.68-24.8,10.68-15.05,0-22.74-9.02-22.74-22.75v-5.55h55.12v-1.8c0-23.3-15.04-36.33-34.34-36.330s-35.14,13.03-35.14,36.33S238.54,143.06,260.48,143.06ZM237.74,100.2c0-16.08,8.61-23.57,20.9-23.57s20.44,7.49,20.44,23.57v2.08h-41.34V100.2Z"/>
+      <path d="M326.27,85.5v-13.45h-13.89v69.34h13.89v-49.23c3.91-6.93,12.29-12.21,20.44-12.21,3.68,0,6.78.7,9.07,2.08l1.27-.41v-10.68c-1.38-.42-2.990-.55-4.940-.55C340.17,70.39,330.63,78.98,326.27,85.5Z"/>
+      <path d="M45.89,158.46H15.42v63.45h9.01v-28.1h21.46c13.88,0,20.56-6.98,20.56-18.4S59.77,158.46,45.89,158.46ZM56.02,178.4c0,7.25-3.9,11.06-10.13,11.06h-21.46v-26.65h21.46c6.23,0,10.13,3.17,10.13,10.51V178.4Z"/>
+      <path d="M88.67,185.38v-8.79h-9.08v45.32h9.08v-32.18c2.55-4.53,8.02-7.98,13.35-7.98,2.4,0,4.43.46,5.93,1.36l.83-.27v-6.98c-.9-.27-1.95-.36-3.23-.36C97.75,175.5,91.52,181.12,88.67,185.38Z"/>
+      <path d="M136.69,175.5c-12.75,0-22.88,8.52-22.88,23.75s10.13,23.74,22.88,23.74,22.89-8.52,22.89-23.74S149.45,175.5,136.69,175.5ZM150.2,204.05c0,10.51-5.48,14.86-13.51,14.86s-13.5-4.35-13.5-14.86v-9.61c0-10.51,5.47-14.86,13.5-14.86s13.51,4.35,13.51,14.86V204.05Z"/>
+      <path d="M196.51,175.5c-5.86,0-11.71,2.81-15.09,7.52v-6.43h-9.08v60.72h9.08v-21.84c3.38,4.62,9.23,7.52,15.09,7.52,10.43,0,19.36-8.61,19.36-23.74S206.86,175.5,196.51,175.5ZM206.49,203.96c0,11.87-5.56,14.95-11.49,14.950-5.17,0-10.43-3.35-13.58-9.33v-20.67c3.15-5.98,8.41-9.33,13.58-9.33,5.56,0,11.49,3.08,11.49,14.95V203.96Z"/>
+      <path d="M247.84,175.5c-12.69,0-22.97,8.52-22.97,23.75s9.91,23.74,24.24,23.74c7.88,0,13.51-2.26,19.06-7.43l-1.87-3.62h-.98c-3.68,4.53-10.2,6.97-16.21,6.97-9.83,0-14.86-5.89-14.86-14.86v-3.63h36.02v-1.17C270.27,184.02,260.44,175.5,247.84,175.5ZM261.27,196.35h-27.02v-1.36c0-10.52,5.63-15.41,13.66-15.41s13.36,4.89,13.36,15.41V196.35Z"/>
+      <path d="M292.11,185.38v-8.79h-9.08v45.32h9.08v-32.18c2.56-4.53,8.03-7.98,13.36-7.98,2.4,0,4.43.46,5.93,1.36l.83-.27v-6.98c-.91-.27-1.96-.36-3.23-.36C301.19,175.5,294.97,181.12,292.11,185.38Z"/>
+      <path d="M347.12,216.83c-1.58,1.18-4.05,2.08-6.83,2.08-5.48,0-7.5-2.08-7.5-9.6v-28.65h15.01v-4.07h-15.01v-14.05h-2.33c-3.68,8.7-8.25,13.230-13.960,15.680v2.44h7.21v27.56c0,10.06,5.55,14.77,14.93,14.77,4.43,0,7.36-.81,10.58-2.54l-1.12-3.62H347.12Z"/>
+      <path d="M362.8,158.01c-2.85,0-4.95,2.53-4.95,6.07s2.1,5.98,4.95,5.98,5.03-2.54,5.03-5.98S365.73,158.01,362.8,158.01Z"/>
+      <rect x="358.3" y="176.59" width="9.08" height="45.32"/>
+      <path d="M403.1,175.5c-12.68,0-22.96,8.52-22.96,23.75s9.9,23.74,24.24,23.74c7.88,0,13.51-2.26,19.06-7.43l-1.88-3.62h-.97c-3.68,4.53-10.21,6.97-16.21,6.97-9.83,0-14.86-5.89-14.86-14.86v-3.63h36.02v-1.17C425.54,184.02,415.71,175.5,403.1,175.5ZM416.54,196.35h-27.02v-1.36c0-10.52,5.63-15.41,13.66-15.41s13.36,4.89,13.36,15.41V196.35Z"/>
+      <path d="M443.1,185.47c0-3.54,3.23-5.89,10.36-5.89,5.33,0,10.73,1.99,13.81,4.8h.97l1.35-4.08c-4.58-3.35-10.2-4.8-16.13-4.8-9.91,0-18.01,4.08-18.010,12.6,0,17.58,28.74,11.06,28.74,23.11,0,4.53-3.45,7.7-11.03,7.7-6.16,0-12.31-2.62-16.74-6.34h-.97l-1.65,4.17c4.95,3.81,12.23,6.250,19.36,6.250,10.13,0,19.51-3.8,19.51-14.86C472.67,190.45,443.1,195.530,443.1,185.47Z"/>
+    </g>
+  </symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></symbol>
+  <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="1.5"/><path d="m3 6.5 9 6.5 9-6.5"/></symbol>
+  <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></symbol>
+  <symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 1 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.2"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><polygon points="7 5 19 12 7 19 7 5"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M15 4h5v5M9 20H4v-5M20 4l-6 6M4 20l6-6"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+</svg>
+
+<a class="skip-link visually-hidden" href="#main">Skip to content</a>
+<header class="ds-topbar">
+  <div class="container ds-topbar__inner">
+    <a class="logo" href="index.html" aria-label="Vejer Properties &mdash; home"><svg width="110" height="37" viewBox="0 0 720.63 244.49" aria-hidden="true"><use href="#logo-mark"/></svg></a>
+    <nav class="ds-topbar__meta" aria-label="Prototype views">
+      <a class="text-link" href="index.html">Homepage</a>
+      <a class="text-link" href="properties.html">Properties Grid</a>
+      <a class="text-link" href="property.html?ref=DLZ18">Single Property</a>
+      <a class="text-link" href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<div class="container ds-layout">
+  <nav class="ds-toc" aria-label="Design system sections">
+    <span class="ds-toc__group">Foundations</span>
+    <a href="#colors">Colors</a>
+    <a href="#typography">Typography</a>
+    <a href="#spacing">Spacing &amp; layout</a>
+    <a href="#brand">Brand &amp; logo</a>
+    <a href="#icons">Iconography</a>
+    <span class="ds-toc__group">Core UI</span>
+    <a href="#actions">Buttons, links &amp; badges</a>
+    <a href="#forms">Form controls</a>
+    <a href="#headers">Header &amp; navigation</a>
+    <a href="#search-bars">Search bars</a>
+    <span class="ds-toc__group">Listings &amp; Detail</span>
+    <a href="#cards">Category cards</a>
+    <a href="#property-cards">Property cards</a>
+    <a href="#filters">Filter &amp; sort panel</a>
+    <a href="#media-gallery">Gallery &amp; 9:16 video</a>
+    <a href="#specs">Specs &amp; legal note</a>
+    <a href="#enquiry-card">Agent card &amp; map modal</a>
+    <span class="ds-toc__group">Editorial &amp; Footer</span>
+    <a href="#testimonials">Testimonials</a>
+    <a href="#footer">Footer variants</a>
+  </nav>
+
+  <main id="main" tabindex="-1">
+    <header class="ds-intro">
+      <p class="t-eyebrow">Vejer Properties · Quiet Editorial Luxury</p>
+      <h1 class="t-display">Design System</h1>
+      <p class="t-lead">Visual foundations, responsive tokens and interactive BEM components powering the Homepage, Property Grid, Single Property and Contact views.</p>
+    </header>
+
+    <!-- 01 · Colors -->
+    <section class="ds-section" id="colors" aria-labelledby="colors-title">
+      <header><h2 class="t-h2" id="colors-title">Colors</h2><p>Select a swatch to copy its HEX value. Surfaces alternate cleanly without decorative gradients or section dividers.</p></header>
+      <h3 class="ds-sub">Daylight Surface Scale</h3>
+      <div class="ds-scale">
+        <button type="button" class="swatch" data-hex="--color-pure-white" style="background:var(--color-pure-white)"><span class="swatch__name">Pure White</span><code class="ds-code">--color-pure-white</code><span class="swatch__hex" aria-live="polite">#FFFFFF</span><span class="swatch__use">Page canvas, scrolled header, For Sale badge</span></button>
+        <button type="button" class="swatch" data-hex="--color-soft-alabaster" style="background:var(--color-soft-alabaster)"><span class="swatch__name">Soft Alabaster</span><code class="ds-code">--color-soft-alabaster</code><span class="swatch__hex" aria-live="polite">#FDFBF9</span><span class="swatch__use">Subtle panel &amp; filter ground</span></button>
+        <button type="button" class="swatch" data-hex="--color-light-linen" style="background:var(--color-light-linen)"><span class="swatch__name">Light Linen</span><code class="ds-code">--color-light-linen</code><span class="swatch__hex" aria-live="polite">#FCF8F5</span><span class="swatch__use">Warm transitional tag &amp; featured ground</span></button>
+        <button type="button" class="swatch" data-hex="--color-warm-ivory" style="background:var(--color-warm-ivory)"><span class="swatch__name">Warm Ivory</span><code class="ds-code">--color-warm-ivory</code><span class="swatch__hex" aria-live="polite">#FAF5F1</span><span class="swatch__use">Alternating section ground, For Rent badge</span></button>
+        <button type="button" class="swatch" data-hex="--color-cream" style="background:var(--color-cream)"><span class="swatch__name">Cream</span><code class="ds-code">--color-cream</code><span class="swatch__hex" aria-live="polite">#F3EBE2</span><span class="swatch__use">Editorial quotes &amp; testimonials ground</span></button>
+      </div>
+      <h3 class="ds-sub">Ink &amp; Accent</h3>
+      <div class="ds-ink">
+        <button type="button" class="swatch" data-hex="--color-deep-navy"><span class="swatch__name">Deep Navy</span><span class="swatch__chip" style="background:var(--color-deep-navy)"></span><code class="ds-code">--color-deep-navy</code><span class="swatch__hex" aria-live="polite">#021B32</span><span class="swatch__use">Headings, primary CTA, Sold badge</span></button>
+        <button type="button" class="swatch" data-hex="--color-soft-navy"><span class="swatch__name">Soft Navy</span><span class="swatch__chip" style="background:var(--color-soft-navy)"></span><code class="ds-code">--color-soft-navy</code><span class="swatch__hex" aria-live="polite">#172841</span><span class="swatch__use">Body text &amp; navigation</span></button>
+        <button type="button" class="swatch" data-hex="--color-muted-slate"><span class="swatch__name">Muted Slate</span><span class="swatch__chip" style="background:var(--color-muted-slate)"></span><code class="ds-code">--color-muted-slate</code><span class="swatch__hex" aria-live="polite">#526071</span><span class="swatch__use">Muted subtitles &amp; meta (6.4:1 on white)</span></button>
+        <button type="button" class="swatch" data-hex="--color-muted-gold"><span class="swatch__name">Muted Gold</span><span class="swatch__chip" style="background:var(--color-muted-gold)"></span><code class="ds-code">--color-muted-gold</code><span class="swatch__hex" aria-live="polite">#AE8447</span><span class="swatch__use">Restrained luxury accent, hero CTA</span></button>
+        <button type="button" class="swatch" data-hex="--color-deepened-gold"><span class="swatch__name">Deepened Gold</span><span class="swatch__chip" style="background:var(--color-deepened-gold)"></span><code class="ds-code">--color-deepened-gold</code><span class="swatch__hex" aria-live="polite">#8B642A</span><span class="swatch__use">AA gold text &amp; For Rent</span></button>
+        <button type="button" class="swatch" data-hex="--color-dark-brown"><span class="swatch__name">Dark Brown</span><span class="swatch__chip" style="background:var(--color-dark-brown)"></span><code class="ds-code">--color-dark-brown</code><span class="swatch__hex" aria-live="polite">#372114</span><span class="swatch__use">Warm captions on Cream</span></button>
+      </div>
+      <h3 class="ds-sub">Brand &amp; Functional Hairlines</h3>
+      <div class="ds-ink">
+        <button type="button" class="swatch" data-hex="--color-logo-navy"><span class="swatch__name">Logo Navy</span><span class="swatch__chip" style="background:var(--color-logo-navy)"></span><code class="ds-code">--color-logo-navy</code><span class="swatch__hex" aria-live="polite">#2A366A</span><span class="swatch__use">Logo wordmark &amp; waves</span></button>
+        <button type="button" class="swatch" data-hex="--color-logo-sun"><span class="swatch__name">Logo Sun</span><span class="swatch__chip" style="background:var(--color-logo-sun)"></span><code class="ds-code">--color-logo-sun</code><span class="swatch__hex" aria-live="polite">#E4A959</span><span class="swatch__use">Logo sun</span></button>
+        <button type="button" class="swatch" data-hex="--color-hairline"><span class="swatch__name">Hairline</span><span class="swatch__chip" style="background:var(--color-hairline)"></span><code class="ds-code">--color-hairline</code><span class="swatch__hex" aria-live="polite">#E6E2DC</span><span class="swatch__use">Card borders, spec rows, scrolled header</span></button>
+        <button type="button" class="swatch" data-hex="--color-field-line"><span class="swatch__name">Field Line</span><span class="swatch__chip" style="background:var(--color-field-line)"></span><code class="ds-code">--color-field-line</code><span class="swatch__hex" aria-live="polite">#C4BEB5</span><span class="swatch__use">Input underline</span></button>
+      </div>
+    </section>
+
+    <!-- 02 · Typography -->
+    <section class="ds-section" id="typography" aria-labelledby="typography-title">
+      <header><h2 class="t-h2" id="typography-title">Typography</h2><p>Newsreader carries the editorial voice; Hanken Grotesk supports reading, metadata and UI controls.</p></header>
+      <div class="ds-type">
+        <div class="ds-type__row"><div class="ds-type__spec"><strong>Display</strong><span>Newsreader &middot; 64 px / 1.09</span></div><p class="t-display">Life outdoors.</p></div>
+        <div class="ds-type__row"><div class="ds-type__spec"><strong>Heading 2</strong><span>Newsreader &middot; 44 px / 1.14</span></div><p class="t-h2">Curated portfolio. <span class="t-h2__soft">Properties with character.</span></p></div>
+        <div class="ds-type__row"><div class="ds-type__spec"><strong>Heading 3</strong><span>Newsreader &middot; 26 px / 1.25</span></div><p class="t-h3">Townhouses and patios</p></div>
+        <div class="ds-type__row"><div class="ds-type__spec"><strong>Quote</strong><span>Newsreader italic &middot; 28 px / 1.45</span></div><p class="t-quote">Life outdoors, the Andalusian way.</p></div>
+        <div class="ds-type__row"><div class="ds-type__spec"><strong>Eyebrow</strong><span>Newsreader &middot; 20 px / 1.3</span></div><p class="t-eyebrow">Costa de la Luz</p></div>
+        <div class="ds-type__row"><div class="ds-type__spec"><strong>Lead</strong><span>Hanken Grotesk &middot; 20 px / 1.55</span></div><p class="t-lead">Independent property specialists in Vejer.</p></div>
+        <div class="ds-type__row"><div class="ds-type__spec"><strong>Body</strong><span>Hanken Grotesk &middot; 16 px / 1.65</span></div><p class="t-body">Explore whitewashed houses, patios and roof terraces.</p></div>
+        <div class="ds-type__row"><div class="ds-type__spec"><strong>Label</strong><span>Hanken Grotesk Medium &middot; 13 px / 1.3</span></div><p class="t-label">Property type</p></div>
+        <div class="ds-type__row"><div class="ds-type__spec"><strong>Muted / italic</strong><span>Color and style modifiers</span></div><p class="t-body t-muted t-italic">Supporting information and editorial emphasis.</p></div>
+      </div>
+    </section>
+
+    <!-- 03 · Spacing -->
+    <section class="ds-section" id="spacing" aria-labelledby="spacing-title">
+      <header><h2 class="t-h2" id="spacing-title">Spacing &amp; layout</h2><p>4 px base scale, 1280 px container, 80 px desktop gutters (40 px tablet, 20 px mobile) and generous vertical breathing room.</p></header>
+      <div class="ds-spacing">
+        <div><code class="ds-code">--space-1</code><span>4px</span><i aria-hidden="true" style="width:var(--space-1)"></i></div>
+        <div><code class="ds-code">--space-2</code><span>8px</span><i aria-hidden="true" style="width:var(--space-2)"></i></div>
+        <div><code class="ds-code">--space-3</code><span>12px</span><i aria-hidden="true" style="width:var(--space-3)"></i></div>
+        <div><code class="ds-code">--space-4</code><span>16px</span><i aria-hidden="true" style="width:var(--space-4)"></i></div>
+        <div><code class="ds-code">--space-5</code><span>24px</span><i aria-hidden="true" style="width:var(--space-5)"></i></div>
+        <div><code class="ds-code">--space-6</code><span>32px</span><i aria-hidden="true" style="width:var(--space-6)"></i></div>
+        <div><code class="ds-code">--space-7</code><span>40px</span><i aria-hidden="true" style="width:var(--space-7)"></i></div>
+        <div><code class="ds-code">--space-8</code><span>64px</span><i aria-hidden="true" style="width:var(--space-8)"></i></div>
+        <div><code class="ds-code">--space-9</code><span>80px</span><i aria-hidden="true" style="width:var(--space-9)"></i></div>
+        <div><code class="ds-code">--space-10</code><span>112px</span><i aria-hidden="true" style="width:var(--space-10)"></i></div>
+      </div>
+      <h3 class="ds-sub">Shape, elevation &amp; motion</h3>
+      <p>2 px and 4 px radii; card, modal and text shadows; 160 ms, 320 ms and 700 ms transitions. Reduced-motion preferences are respected across every interactive component.</p>
+    </section>
+
+    <!-- 04 · Brand -->
+    <section class="ds-section" id="brand" aria-labelledby="brand-title">
+      <header><h2 class="t-h2" id="brand-title">Brand &amp; logo</h2><p>Use the color wordmark on light surfaces and the white version over dark surfaces or photography.</p></header>
+      <div class="ds-panel"><span class="logo"><svg width="146" height="50" viewBox="0 0 720.63 244.49" role="img" aria-label="Vejer Properties"><use href="#logo-mark"/></svg></span></div>
+      <div class="ds-panel ds-panel--navy"><span class="logo logo--white"><svg width="146" height="50" viewBox="0 0 720.63 244.49" role="img" aria-label="Vejer Properties"><use href="#logo-mark"/></svg></span></div>
+      <div class="ds-panel ds-panel--dark"><span class="logo logo--white"><svg width="146" height="50" viewBox="0 0 720.63 244.49" role="img" aria-label="Vejer Properties"><use href="#logo-mark"/></svg></span></div>
+    </section>
+
+    <!-- 05 · Iconography -->
+    <section class="ds-section" id="icons" aria-labelledby="icons-title">
+      <header><h2 class="t-h2" id="icons-title">Iconography</h2><p>13 functional outline icons from the shared inline SVG sprite. Icons are strictly navigational or communicative, never decorative.</p></header>
+      <div class="ds-icons">
+        <figure><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg><figcaption>Arrow Right</figcaption></figure>
+        <figure><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg><figcaption>Arrow Left</figcaption></figure>
+        <figure><svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg><figcaption>Arrow Up</figcaption></figure>
+        <figure><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><figcaption>Search</figcaption></figure>
+        <figure><svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg><figcaption>Chevron Down</figcaption></figure>
+        <figure><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><figcaption>Phone</figcaption></figure>
+        <figure><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><figcaption>Mail</figcaption></figure>
+        <figure><svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg><figcaption>Instagram</figcaption></figure>
+        <figure><svg class="icon" aria-hidden="true"><use href="#i-map-pin"/></svg><figcaption>Map Pin</figcaption></figure>
+        <figure><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg><figcaption>Play</figcaption></figure>
+        <figure><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg><figcaption>Expand</figcaption></figure>
+        <figure><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg><figcaption>Close</figcaption></figure>
+        <figure><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg><figcaption>Menu</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- 06 · Actions & Badges -->
+    <section class="ds-section" id="actions" aria-labelledby="actions-title">
+      <header><h2 class="t-h2" id="actions-title">Buttons, links, badges &amp; tags</h2><p>Primary actions, status badges, discreet Featured indicator, outdoor feature tags and floating Back-to-top control.</p></header>
+      <div class="ds-panel ds-row">
+        <button class="btn btn--primary" type="button">Primary <svg class="icon icon--xs" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+        <button class="btn btn--accent" type="button">Accent</button>
+        <button class="btn btn--secondary" type="button">Secondary</button>
+        <button class="btn btn--primary btn--sm" type="button">Small</button>
+        <a class="text-link" href="properties.html">View properties <svg class="icon icon--xs" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+        <a class="pill-link" href="contact.html">Contact office <svg class="icon icon--xs" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+        <button class="icon-btn" type="button" aria-label="Previous (disabled example)" disabled><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg></button>
+        <button class="back-to-top back-to-top--static" type="button"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-up"/></svg><span>Back to top</span></button>
+      </div>
+      <div class="ds-panel ds-panel--navy ds-row">
+        <button class="btn btn--light" type="button">Light</button>
+        <span class="badge badge--sale">For Sale</span>
+        <span class="badge badge--rent">For Rent</span>
+        <span class="badge badge--sold">Sold</span>
+        <span class="badge badge--featured">Featured</span>
+        <span class="property-tag">Roof terrace</span>
+        <span class="property-tag">Patio</span>
+      </div>
+    </section>
+
+    <!-- 07 · Form controls -->
+    <section class="ds-section" id="forms" aria-labelledby="forms-title">
+      <header><h2 class="t-h2" id="forms-title">Form controls</h2><p>Native inputs, select, toggle and language switch. Every control is associated with an explicit label and visible keyboard focus.</p></header>
+      <div class="ds-panel ds-controls">
+        <label class="field field--boxed"><span class="field__label">Text input</span><span class="field__control"><input class="field__input" placeholder="Your name"></span></label>
+        <label class="field"><span class="field__label">Category</span><span class="field__control"><select class="field__select"><option>For Sale</option><option>For Rent</option><option>Sold</option></select><svg class="icon field__chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg></span></label>
+        <label class="field field--boxed"><span class="field__label">Message</span><span class="field__control"><textarea class="field__input" rows="3" placeholder="Tell us about your criteria…"></textarea></span></label>
+        <div class="field"><span class="field__control"><label class="toggle">Roof terrace required<input type="checkbox"><span class="toggle__track"></span></label></span></div>
+        <div class="ds-row">
+          <div class="lang-switch" role="group" aria-label="Language" data-lang-switch>
+            <button class="lang-switch__opt" type="button" aria-pressed="false" lang="es">ES</button>
+            <span class="lang-switch__sep" aria-hidden="true">/</span>
+            <button class="lang-switch__opt" type="button" aria-pressed="true" lang="en">EN</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08 · Header -->
+    <section class="ds-section" id="headers" aria-labelledby="headers-title">
+      <header><h2 class="t-h2" id="headers-title">Header &amp; navigation</h2><p>Transparent over Homepage Hero photography and solid Pure White with a bottom hairline on scroll and across all subpages.</p></header>
+      <h3 class="ds-sub">Transparent (Homepage Hero)</h3>
+      <div class="ds-preview" role="region" aria-label="Transparent header" tabindex="0">
+        <div class="ds-preview__canvas">
+          <div class="ds-frame ds-frame--photo">
+            <header class="site-header site-header--transparent">
+              <div class="container site-header__inner">
+                <a class="logo site-header__logo" href="index.html" aria-label="Vejer Properties — home"><svg width="146" height="50" viewBox="0 0 720.63 244.49" aria-hidden="true"><use href="#logo-mark"/></svg></a>
+                <nav class="site-header__nav" aria-label="Sample transparent navigation">
+                  <ul role="list">
+                    <li><a href="properties.html?status=for-sale">For Sale</a></li>
+                    <li><a href="properties.html?status=for-rent">For Rent</a></li>
+                    <li><a href="properties.html?status=sold">Sold</a></li>
+                    <li><a href="index.html#about">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                  </ul>
+                </nav>
+                <div class="site-header__meta">
+                  <a class="contact-link" href="tel:+34956450889"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-phone"/></svg>+34 956 450 889</a>
+                  <a class="contact-link" href="mailto:info@vejerproperties.com"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-mail"/></svg>info@vejerproperties.com</a>
+                  <div class="lang-switch" role="group" aria-label="Language" data-lang-switch>
+                    <button class="lang-switch__opt" type="button" aria-pressed="false" lang="es">ES</button>
+                    <span class="lang-switch__sep" aria-hidden="true">/</span>
+                    <button class="lang-switch__opt" type="button" aria-pressed="true" lang="en">EN</button>
+                  </div>
+                </div>
+              </div>
+            </header>
+          </div>
+        </div>
+      </div>
+      <h3 class="ds-sub">Scrolled &amp; Subpages</h3>
+      <div class="ds-preview" role="region" aria-label="Scrolled header" tabindex="0">
+        <div class="ds-preview__canvas">
+          <div class="ds-frame">
+            <header class="site-header site-header--scrolled">
+              <div class="container site-header__inner">
+                <a class="logo site-header__logo" href="index.html" aria-label="Vejer Properties — home"><svg width="146" height="50" viewBox="0 0 720.63 244.49" aria-hidden="true"><use href="#logo-mark"/></svg></a>
+                <nav class="site-header__nav" aria-label="Sample scrolled navigation">
+                  <ul role="list">
+                    <li><a href="properties.html?status=for-sale" aria-current="page">For Sale</a></li>
+                    <li><a href="properties.html?status=for-rent">For Rent</a></li>
+                    <li><a href="properties.html?status=sold">Sold</a></li>
+                    <li><a href="index.html#about">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                  </ul>
+                </nav>
+                <div class="site-header__meta">
+                  <a class="contact-link" href="tel:+34956450889"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-phone"/></svg>+34 956 450 889</a>
+                  <a class="contact-link" href="mailto:info@vejerproperties.com"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-mail"/></svg>info@vejerproperties.com</a>
+                  <div class="lang-switch" role="group" aria-label="Language" data-lang-switch>
+                    <button class="lang-switch__opt" type="button" aria-pressed="false" lang="es">ES</button>
+                    <span class="lang-switch__sep" aria-hidden="true">/</span>
+                    <button class="lang-switch__opt" type="button" aria-pressed="true" lang="en">EN</button>
+                  </div>
+                </div>
+              </div>
+            </header>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 09 · Search bars -->
+    <section class="ds-section" id="search-bars" aria-labelledby="search-bars-title">
+      <header><h2 class="t-h2" id="search-bars-title">Property search bars</h2><p>Compact Hero search and Extended detailed property finder. On live pages these forward query parameters directly to the Properties Grid.</p></header>
+      <h3 class="ds-sub">Compact</h3>
+      <div class="ds-preview" role="region" aria-label="Compact search bar" tabindex="0">
+        <div class="ds-preview__canvas">
+          <form class="search-bar" role="search" aria-label="Compact search demo" data-search data-search-demo>
+            <label class="field"><span class="field__label">Category</span><span class="field__control"><select class="field__select"><option>For Sale</option><option>For Rent</option><option>Sold</option></select><svg class="icon field__chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg></span></label>
+            <label class="field"><span class="field__label">Location</span><span class="field__control"><select class="field__select"><option>Vejer de la Frontera</option><option>El Palmar</option><option>Countryside</option></select><svg class="icon field__chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg></span></label>
+            <label class="field"><span class="field__label">Property type</span><span class="field__control"><select class="field__select"><option>Townhouse</option><option>Casa Patio</option><option>Finca / Cortijo</option></select><svg class="icon field__chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg></span></label>
+            <label class="field"><span class="field__label">Price up to</span><span class="field__control"><select class="field__select"><option>€500,000</option><option>€750,000</option></select><svg class="icon field__chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg></span></label>
+            <button class="btn btn--primary search-bar__submit" type="submit">Search properties <svg class="icon icon--xs" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+          </form>
+        </div>
+      </div>
+      <h3 class="ds-sub">Extended</h3>
+      <div class="ds-preview" role="region" aria-label="Extended search bar" tabindex="0">
+        <div class="ds-preview__canvas">
+          <form class="search-bar search-bar--extended" role="search" aria-label="Extended search demo" data-search data-search-demo>
+            <label class="field"><span class="field__label">Category</span><span class="field__control"><select class="field__select"><option>For Sale</option><option>For Rent</option></select><svg class="icon field__chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg></span></label>
+            <label class="field"><span class="field__label">Location</span><span class="field__control"><select class="field__select"><option>All locations</option><option>Vejer Old Town</option></select><svg class="icon field__chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg></span></label>
+            <label class="field"><span class="field__label">Property type</span><span class="field__control"><select class="field__select"><option>All types</option><option>Townhouse</option></select><svg class="icon field__chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg></span></label>
+            <label class="field"><span class="field__label">Max. price</span><span class="field__control"><select class="field__select"><option>Any price</option><option>Up to €500,000</option></select><svg class="icon field__chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg></span></label>
+            <label class="field"><span class="field__label">Min. bedrooms</span><span class="field__control"><select class="field__select"><option>Any</option><option>2+ bedrooms</option></select><svg class="icon field__chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg></span></label>
+            <label class="field"><span class="field__label">Min. area (m²)</span><span class="field__control"><select class="field__select"><option>Any</option><option>120+ m²</option></select><svg class="icon field__chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg></span></label>
+            <div class="field"><span class="field__label">Roof terrace</span><span class="field__control"><label class="toggle">Required<input type="checkbox"><span class="toggle__track"></span></label></span></div>
+            <div class="field"><span class="field__label">Land / patio</span><span class="field__control"><label class="toggle">Required<input type="checkbox"><span class="toggle__track"></span></label></span></div>
+            <div class="search-bar__actions">
+              <button class="btn btn--primary" type="submit">Find properties <svg class="icon icon--xs" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10 · Category cards -->
+    <section class="ds-section" id="cards" aria-labelledby="cards-title">
+      <header><h2 class="t-h2" id="cards-title">Property category cards</h2><p>Three portfolio pillars linking directly to filtered views of the Properties Grid.</p></header>
+      <div class="portfolio__grid ds-cards">
+        <article class="card-category">
+          <a class="card-category__media" href="properties.html?status=for-sale"><img src="assets/img/casa-basilea.jpg" alt="Whitewashed terrace overlooking Vejer" loading="lazy" width="1400" height="1050"><span class="badge badge--sale card-category__badge">For Sale</span></a>
+          <div class="card-category__body"><h3 class="t-h3">For Sale</h3><p class="card-category__text">Authentic townhouses, casas patio, countryside fincas and coastal villas.</p><a class="text-link" href="properties.html?status=for-sale">View properties for sale <svg class="icon icon--xs" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div>
+        </article>
+        <article class="card-category">
+          <a class="card-category__media" href="properties.html?status=for-rent"><img src="assets/img/casa-ari.jpg" alt="Shaded patio of Casa Ari" loading="lazy" width="1400" height="933"><span class="badge badge--rent card-category__badge">For Rent</span></a>
+          <div class="card-category__body"><h3 class="t-h3">For Rent</h3><p class="card-category__text">Selected holiday properties and courtyard retreats with private roof terraces.</p><a class="text-link" href="properties.html?status=for-rent">Browse holiday rentals <svg class="icon icon--xs" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div>
+        </article>
+        <article class="card-category">
+          <a class="card-category__media" href="properties.html?status=sold"><img src="assets/img/casa-vistas.jpg" alt="Roof terrace of Casa Vistas" loading="lazy" width="1400" height="1050"><span class="badge badge--sold card-category__badge">Sold</span></a>
+          <div class="card-category__body"><h3 class="t-h3">Sold</h3><p class="card-category__text">Selected townhouses, casas patio and countryside properties sold through our Vejer office.</p><a class="text-link" href="properties.html?status=sold">Explore sold properties <svg class="icon icon--xs" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 11 · Property cards (NEW) -->
+    <section class="ds-section" id="property-cards" aria-labelledby="property-cards-title">
+      <header><h2 class="t-h2" id="property-cards-title">Property cards</h2><p>3-column archive cards displaying status, discreet Featured tag, price, built area, separate bedrooms and bathrooms, and conditional terrace or patio/land tags.</p></header>
+      <div class="property-grid ds-cards">
+        <article class="card-property" data-featured="true">
+          <a class="card-property__media" href="property.html?ref=DLZ33">
+            <img src="assets/img/casa-basilea.jpg" alt="Whitewashed roof terrace of Casa Basilea" width="1400" height="1050" loading="lazy">
+            <div class="card-property__badges"><span class="badge badge--sale">For Sale</span><span class="badge badge--featured">Featured</span></div>
+          </a>
+          <div class="card-property__body">
+            <div class="card-property__head">
+              <h3 class="card-property__title"><a href="property.html?ref=DLZ33">Casa Basilea</a></h3>
+              <p class="card-property__location">Vejer Old Town &middot; Ref. DLZ33</p>
+              <p class="card-property__price">€395,000</p>
+            </div>
+            <dl class="card-property__specs">
+              <div><dt class="visually-hidden">Area</dt><dd><strong>148</strong> m²</dd></div>
+              <div><dt class="visually-hidden">Bedrooms</dt><dd><strong>3</strong> bedrooms</dd></div>
+              <div><dt class="visually-hidden">Bathrooms</dt><dd><strong>2</strong> bathrooms</dd></div>
+            </dl>
+            <ul class="card-property__tags" role="list"><li class="property-tag">Roof terrace</li><li class="property-tag">Patio</li></ul>
+          </div>
+        </article>
+
+        <article class="card-property" data-featured="true">
+          <a class="card-property__media" href="property.html?ref=DLZ18">
+            <img src="assets/img/casa-juderia.jpg" alt="Sunlit courtyard of Casa Judería 5" width="1600" height="799" loading="lazy">
+            <div class="card-property__badges"><span class="badge badge--rent">For Rent</span><span class="badge badge--featured">Featured</span></div>
+          </a>
+          <div class="card-property__body">
+            <div class="card-property__head">
+              <h3 class="card-property__title"><a href="property.html?ref=DLZ18">Casa Judería 5</a></h3>
+              <p class="card-property__location">Vejer Old Town &middot; Ref. DLZ18</p>
+              <p class="card-property__price">From €185 / night</p>
+            </div>
+            <dl class="card-property__specs">
+              <div><dt class="visually-hidden">Area</dt><dd><strong>130</strong> m²</dd></div>
+              <div><dt class="visually-hidden">Bedrooms</dt><dd><strong>3</strong> bedrooms</dd></div>
+              <div><dt class="visually-hidden">Bathrooms</dt><dd><strong>2</strong> bathrooms</dd></div>
+            </dl>
+            <ul class="card-property__tags" role="list"><li class="property-tag">Roof terrace</li><li class="property-tag">Patio</li></ul>
+          </div>
+        </article>
+
+        <article class="card-property" data-featured="false">
+          <a class="card-property__media" href="property.html?ref=DLZ09">
+            <img src="assets/img/casa-vistas.jpg" alt="Roof terrace of Casa Vistas" width="1400" height="1050" loading="lazy">
+            <div class="card-property__badges"><span class="badge badge--sold">Sold</span></div>
+          </a>
+          <div class="card-property__body">
+            <div class="card-property__head">
+              <h3 class="card-property__title"><a href="property.html?ref=DLZ09">Casa Vistas</a></h3>
+              <p class="card-property__location">Vejer Old Town &middot; Ref. DLZ09</p>
+              <p class="card-property__price card-property__price--sold">Sold</p>
+            </div>
+            <dl class="card-property__specs">
+              <div><dt class="visually-hidden">Area</dt><dd><strong>162</strong> m²</dd></div>
+              <div><dt class="visually-hidden">Bedrooms</dt><dd><strong>3</strong> bedrooms</dd></div>
+              <div><dt class="visually-hidden">Bathrooms</dt><dd><strong>2</strong> bathrooms</dd></div>
+            </dl>
+            <ul class="card-property__tags" role="list"><li class="property-tag">Roof terrace</li><li class="property-tag">Patio</li></ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 12 · Filter & sort panel (NEW) -->
+    <section class="ds-section" id="filters" aria-labelledby="filters-title">
+      <header><h2 class="t-h2" id="filters-title">Filter &amp; sort toolbar</h2><p>Always-visible archive filter panel paired with a live results counter, reset action and sort selector. <a class="text-link" href="properties.html">Try live archive <svg class="icon icon--xs" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></p></header>
+      <div class="filter-panel">
+        <div class="filter-panel__grid">
+          <label class="field"><span class="field__label">Category</span><span class="field__control"><select class="field__select"><option>All categories</option><option>For Sale</option><option>For Rent</option><option>Sold</option></select><svg class="icon field__chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg></span></label>
+          <label class="field"><span class="field__label">Location</span><span class="field__control"><select class="field__select"><option>All locations</option><option>Vejer Old Town</option><option>El Palmar</option></select><svg class="icon field__chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg></span></label>
+          <div class="field"><span class="field__label">Roof terrace</span><span class="field__control"><label class="toggle">Required<input type="checkbox"><span class="toggle__track"></span></label></span></div>
+          <div class="field"><span class="field__label">Land / patio</span><span class="field__control"><label class="toggle">Required<input type="checkbox"><span class="toggle__track"></span></label></span></div>
+        </div>
+      </div>
+      <div class="listing-toolbar">
+        <p class="listing-toolbar__count"><strong>15</strong> properties</p>
+        <div class="listing-toolbar__controls">
+          <button class="filter-reset" type="button">Reset filters</button>
+          <div class="listing-toolbar__sort">
+            <label for="ds-sort-demo">Sort by</label>
+            <span class="field__control">
+              <select class="field__select" id="ds-sort-demo"><option>Featured</option><option>Price: low to high</option><option>Area: largest first</option></select>
+              <svg class="icon field__chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 13 · Media Gallery + 9:16 Vertical Video (NEW) -->
+    <section class="ds-section" id="media-gallery" aria-labelledby="media-gallery-title">
+      <header><h2 class="t-h2" id="media-gallery-title">Media gallery &amp; 9:16 vertical video</h2><p>Architectural photo grid with native 9:16 vertical walkthrough video support and keyboard-accessible fullscreen lightbox.</p></header>
+      <div class="property-gallery property-gallery--with-video">
+        <button class="gallery-tile gallery-tile--lead" type="button" data-ds-lightbox-demo="0" aria-label="Open photo in lightbox">
+          <img src="assets/img/casa-juderia.jpg" alt="Sunlit courtyard of Casa Judería 5" width="1600" height="799" loading="lazy">
+          <span class="gallery-tile__pill"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-expand"/></svg>Open Lightbox</span>
+        </button>
+        <div class="property-gallery__stack">
+          <button class="gallery-tile gallery-tile--sub" type="button" data-ds-lightbox-demo="2" aria-label="Open terrace photo in lightbox">
+            <img src="assets/img/casa-basilea.jpg" alt="Whitewashed Vejer roof terrace" width="1400" height="1050" loading="lazy">
+          </button>
+          <button class="gallery-tile gallery-tile--sub" type="button" data-ds-lightbox-demo="0" aria-label="Open patio photo in lightbox">
+            <img src="assets/img/casa-ari.jpg" alt="Shaded courtyard seating" width="1400" height="933" loading="lazy">
+          </button>
+        </div>
+        <div class="gallery-video">
+          <span class="gallery-video__badge">9:16 Walkthrough</span>
+          <video class="gallery-video__media" src="assets/video/casa-juderia-walkthrough.mp4" poster="assets/img/casa-juderia.jpg" playsinline muted loop preload="metadata"></video>
+          <div class="gallery-video__overlay">
+            <button class="gallery-video__btn" type="button" data-ds-video-toggle aria-pressed="false"><svg class="icon icon--xs" aria-hidden="true"><use href="#i-play"/></svg><span>Play tour</span></button>
+            <button class="gallery-video__btn" type="button" data-ds-lightbox-demo="1" aria-label="Open vertical video in fullscreen"><svg class="icon icon--xs" aria-hidden="true"><use href="#i-expand"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 14 · Specifications & contextual states (NEW) -->
+    <section class="ds-section" id="specs" aria-labelledby="specs-title">
+      <header><h2 class="t-h2" id="specs-title">Technical specifications &amp; legal note</h2><p>Streamlined property details free of legacy theme bloat, adapting contextually between For Sale (CEE + automatic ITP legal note) and For Rent (Max. guests).</p></header>
+      <div class="ds-grid-2">
+        <div class="ds-panel">
+          <h3 class="ds-sub">For Sale state</h3>
+          <dl class="spec-list">
+            <div class="spec-list__row"><dt>Reference</dt><dd>DLZ33</dd></div>
+            <div class="spec-list__row"><dt>Built area</dt><dd>148 m²</dd></div>
+            <div class="spec-list__row"><dt>Bedrooms</dt><dd>3</dd></div>
+            <div class="spec-list__row"><dt>Bathrooms</dt><dd>2</dd></div>
+            <div class="spec-list__row"><dt>Energy rating (CEE)</dt><dd>Class D</dd></div>
+            <div class="spec-list__row"><dt>Tourist licence</dt><dd>VFT/CA/09124</dd></div>
+          </dl>
+          <p class="legal-note">In accordance with Andalusian decree 218/2005, please note that the asking price does not include property transfer tax (ITP), notary fees or land registry costs.</p>
+        </div>
+        <div class="ds-panel">
+          <h3 class="ds-sub">For Rent state</h3>
+          <dl class="spec-list">
+            <div class="spec-list__row"><dt>Reference</dt><dd>DLZ18</dd></div>
+            <div class="spec-list__row"><dt>Built area</dt><dd>130 m²</dd></div>
+            <div class="spec-list__row"><dt>Bedrooms</dt><dd>3</dd></div>
+            <div class="spec-list__row"><dt>Bathrooms</dt><dd>2</dd></div>
+            <div class="spec-list__row"><dt>Max. guests</dt><dd>Up to 6 guests</dd></div>
+            <div class="spec-list__row"><dt>Tourist licence</dt><dd>VFT/CA/08412</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- 15 · Agent enquiry card & lazy map modal (NEW) -->
+    <section class="ds-section" id="enquiry-card" aria-labelledby="enquiry-card-title">
+      <header><h2 class="t-h2" id="enquiry-card-title">Agent enquiry card &amp; lazy map modal</h2><p>Human-Agent First conversion card paired with zero-initial-payload Google Maps modal (the iframe is injected only when opened).</p></header>
+      <div class="ds-grid-2">
+        <div class="enquiry-card">
+          <div>
+            <span class="enquiry-card__ref">Ref. DLZ33</span>
+            <h3 class="t-h3" style="margin-top:4px">Enquire about Casa Basilea</h3>
+          </div>
+          <div class="enquiry-card__direct">
+            <span class="enquiry-card__direct-label">Direct telephone &amp; email</span>
+            <div class="enquiry-card__phones">
+              <a href="tel:+34956450889"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-phone"/></svg>+34 956 450 889</a>
+              <a href="tel:+34655206482"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-phone"/></svg>+34 655 206 482</a>
+            </div>
+          </div>
+        </div>
+        <div class="ds-panel">
+          <h3 class="t-h3">Lazy Google Maps modal</h3>
+          <p class="t-small t-muted" style="margin-top:10px">No external map scripts or iframes are loaded on initial page render. Opening the modal injects Google Maps Embed on demand with focus trap and Escape dismissal.</p>
+          <div class="ds-row" style="margin-top:24px">
+            <button class="btn btn--secondary btn--sm" type="button" data-map-open data-map-query="Plaza de Espana 23a, 11150 Vejer de la Frontera, Cadiz, Spain" data-map-label="De La Luz Properties Office" data-map-address="Plaza de España 23a, 11150 Vejer de la Frontera, Cádiz">
+              <svg class="icon icon--sm" aria-hidden="true"><use href="#i-map-pin"/></svg>
+              Open map modal demo
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 16 · Testimonials -->
+    <section class="ds-section" id="testimonials" aria-labelledby="testimonials-title">
+      <header><h2 class="t-h2" id="testimonials-title">Testimonials</h2><p>Try the arrow buttons or focus the card strip and use the Left and Right keys.</p></header>
+      <div class="ds-preview" role="region" aria-label="Testimonials carousel" tabindex="0">
+        <div data-carousel>
+          <div class="carousel__controls">
+            <span class="carousel__count" aria-live="polite" data-count>01 / 03</span>
+            <button class="icon-btn" type="button" aria-label="Previous testimonial" data-prev><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg></button>
+            <button class="icon-btn" type="button" aria-label="Next testimonial" data-next><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+          </div>
+          <div class="carousel__viewport" data-viewport tabindex="0" aria-label="Testimonials">
+            <div class="carousel__track">
+              <figure class="card-testimonial">
+                <blockquote class="card-testimonial__quote">“From the very beginning, the team was incredibly professional, attentive and supportive. What we appreciated most was their personal approach throughout every stage of buying our house in Vejer.”</blockquote>
+                <figcaption><div class="card-testimonial__name">Lidia Valverde Rodríguez</div><div class="card-testimonial__meta">New owner of Casa Vistas · Vejer de la Frontera</div></figcaption>
+              </figure>
+              <figure class="card-testimonial">
+                <blockquote class="card-testimonial__quote">“Restoring a period patio house from abroad felt daunting until we met De La Luz Properties. They handled every permission, builder and detail with calm precision and complete transparency.”</blockquote>
+                <figcaption><div class="card-testimonial__name">Claire &amp; Henrik Lindholm</div><div class="card-testimonial__meta">Property owners · Old Town Reform Project</div></figcaption>
+              </figure>
+              <figure class="card-testimonial">
+                <blockquote class="card-testimonial__quote">“Our stay at Casa Ari was effortless from enquiry to check-out. Spotless interiors, morning sun on the private patio and local recommendations we never would have found on our own.”</blockquote>
+                <figcaption><div class="card-testimonial__name">Sofía Martínez</div><div class="card-testimonial__meta">Holiday Rental Guest · Casa Ari</div></figcaption>
+              </figure>
+            </div>
+          </div>
+          <div class="container">
+            <div class="carousel__progress" aria-hidden="true" data-dots>
+              <span class="carousel__dot" aria-current="true"></span><span class="carousel__dot"></span><span class="carousel__dot"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 17 · Footer variants -->
+    <section class="ds-section" id="footer" aria-labelledby="footer-title">
+      <header><h2 class="t-h2" id="footer-title">Footer variants</h2><p>Full footer with embedded enquiry form (Homepage &amp; Properties Grid) and Compact footer (Single Property &amp; Contact).</p></header>
+      <h3 class="ds-sub">Compact footer (.site-footer--compact)</h3>
+      <div class="ds-preview" role="region" aria-label="Compact footer example" tabindex="0">
+        <div class="ds-preview__canvas">
+          <div class="site-footer site-footer--compact">
+            <div class="container">
+              <div class="site-footer__compact-grid">
+                <div class="site-footer__about">
+                  <a class="logo" href="index.html" aria-label="Vejer Properties — home"><svg width="146" height="50" viewBox="0 0 720.63 244.49" aria-hidden="true"><use href="#logo-mark"/></svg></a>
+                  <p>De La Luz Properties S.L. — independent estate specialists in Vejer de la Frontera.</p>
+                </div>
+                <div class="site-footer__nav-col">
+                  <span class="site-footer__nav-title">Explore</span>
+                  <ul class="site-footer__nav-list" role="list">
+                    <li><a href="properties.html?status=for-sale">Properties for Sale</a></li>
+                    <li><a href="properties.html?status=for-rent">Holiday Rentals</a></li>
+                    <li><a href="properties.html?status=sold">Sold Portfolio</a></li>
+                  </ul>
+                </div>
+                <div class="site-footer__nav-col">
+                  <span class="site-footer__nav-title">Vejer Office</span>
+                  <address class="site-footer__address">
+                    <strong>Plaza de España 23a, 11150 Vejer de la Frontera</strong>
+                    <span>Mon–Fri: 10:00–14:00 · Appointments: Mon–Sat</span>
+                    <a href="tel:+34956450889"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-phone"/></svg>+34 956 450 889</a>
+                  </address>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- Shared interactive modals for DS live demos -->
+<div class="modal" role="dialog" aria-modal="true" aria-labelledby="ds-map-title" data-map-modal hidden>
+  <div class="modal__backdrop" aria-hidden="true"></div>
+  <div class="modal__dialog">
+    <header class="modal__header">
+      <div><h2 class="modal__title" id="ds-map-title" data-map-title>Location</h2><p class="modal__subtitle" data-map-subtitle></p></div>
+      <button class="modal__close" type="button" aria-label="Close map" data-modal-close><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </header>
+    <div class="modal__body" data-map-container></div>
+    <footer class="modal__footer">
+      <a class="text-link" href="https://www.google.com/maps" target="_blank" rel="noopener" data-map-external>Open in Google Maps <svg class="icon icon--xs" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+    </footer>
+  </div>
+</div>
+
+<div class="modal modal--lightbox" role="dialog" aria-modal="true" aria-label="Media gallery demo" data-lightbox-modal hidden>
+  <div class="modal__backdrop" aria-hidden="true"></div>
+  <div class="modal__dialog">
+    <header class="modal__header">
+      <h2 class="modal__title">Gallery</h2>
+      <button class="modal__close" type="button" aria-label="Close gallery" data-modal-close><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </header>
+    <div class="lightbox__stage" data-lightbox-stage></div>
+    <footer class="lightbox__nav">
+      <p class="lightbox__caption" data-lightbox-caption></p>
+      <div class="lightbox__controls">
+        <span class="lightbox__count" aria-live="polite" data-lightbox-count>01 / 03</span>
+        <button class="icon-btn" type="button" aria-label="Previous slide" data-lightbox-prev><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg></button>
+        <button class="icon-btn" type="button" aria-label="Next slide" data-lightbox-next><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<script src="js/properties-data.js" defer></script>
+<script src="js/main.js" defer></script>
+</body>
+</html>
