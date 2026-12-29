@@ -70,8 +70,8 @@
     </a>
     <nav class="site-header__nav" aria-label="Main">
       <ul role="list">
-        <li><a href="properties.html?status=for-sale">For Sale</a></li>
-        <li><a href="properties.html?status=for-rent">For Rent</a></li>
+        <li><a href="for-sale.html">For Sale</a></li>
+        <li><a href="for-rent.html">For Rent</a></li>
         <li><a href="properties.html?status=sold">Sold</a></li>
         <li><a href="index.html#about">About</a></li>
         <li><a href="contact.html">Contact</a></li>
@@ -95,8 +95,8 @@
 <div class="site-header__drawer" id="mobile-nav" data-nav-drawer hidden>
   <nav class="site-header__drawer-nav" aria-label="Mobile navigation">
     <ul role="list">
-      <li><a href="properties.html?status=for-sale">For Sale</a></li>
-      <li><a href="properties.html?status=for-rent">For Rent</a></li>
+      <li><a href="for-sale.html">For Sale</a></li>
+      <li><a href="for-rent.html">For Rent</a></li>
       <li><a href="properties.html?status=sold">Sold</a></li>
       <li><a href="index.html#about">About</a></li>
       <li><a href="contact.html">Contact</a></li>
@@ -124,15 +124,25 @@
           <span aria-hidden="true">/</span>
           <span aria-current="page" data-listing-bc>Properties</span>
         </nav>
-        <h1 class="t-h2" id="listing-title" data-listing-title>Properties in Vejer &amp; Costa de la Luz</h1>
+        <h1 class="t-h2" id="listing-title" data-listing-title>Sold Properties</h1>
       </div>
     </div>
   </section>
 
   <section class="listing-section" data-listing-app aria-label="Property listings">
     <div class="container">
-      <!-- Always-visible filter panel -->
-      <form class="filter-panel" role="search" aria-label="Filter properties" data-filter-form>
+      <!-- Mobile collapsible trigger (collapsed by default on <= 760px) -->
+      <button class="filter-toggle" type="button" aria-expanded="false" aria-controls="archive-filters" data-filter-toggle>
+        <span class="filter-toggle__label">
+          <svg class="icon icon--sm" aria-hidden="true"><use href="#i-search"/></svg>
+          Filters
+          <span class="filter-toggle__count" data-filter-count hidden>0</span>
+        </span>
+        <svg class="icon filter-toggle__chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+      </button>
+
+      <!-- Filter panel -->
+      <form class="filter-panel" id="archive-filters" role="search" aria-label="Filter properties" data-filter-form data-open="false">
         <div class="filter-panel__grid">
           <label class="field">
             <span class="field__label">Category</span>
@@ -151,13 +161,8 @@
             <span class="field__control">
               <select class="field__select" name="location">
                 <option value="all">All locations</option>
-                <option value="vejer-old-town">Vejer Old Town</option>
-                <option value="vejer-new-town">Vejer New Town</option>
-                <option value="el-palmar">El Palmar</option>
-                <option value="los-canos">Los Caños de Meca</option>
-                <option value="conil">Conil de la Frontera</option>
-                <option value="zahara">Zahara de los Atunes</option>
-                <option value="countryside">Countryside</option>
+                <option value="casco-antiguo">Casco Antiguo / Old Town</option>
+                <option value="la-noria">La Noria / New Town</option>
               </select>
               <svg class="icon field__chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg>
             </span>
@@ -170,23 +175,8 @@
                 <option value="townhouse">Townhouse</option>
                 <option value="casa-patio">Casa Patio</option>
                 <option value="apartment">Apartment</option>
-                <option value="finca">Finca / Cortijo</option>
                 <option value="villa">Villa</option>
                 <option value="plot">Plot / Land</option>
-              </select>
-              <svg class="icon field__chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg>
-            </span>
-          </label>
-          <label class="field">
-            <span class="field__label">Max. price</span>
-            <span class="field__control">
-              <select class="field__select" name="maxPrice">
-                <option value="0">Any price</option>
-                <option value="250000">Up to €250,000</option>
-                <option value="400000">Up to €400,000</option>
-                <option value="600000">Up to €600,000</option>
-                <option value="800000">Up to €800,000</option>
-                <option value="1000000">Up to €1,000,000</option>
               </select>
               <svg class="icon field__chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg>
             </span>
@@ -222,7 +212,7 @@
             </span>
           </div>
           <div class="field">
-            <span class="field__label">Land / patio</span>
+            <span class="field__label">Patio / garden</span>
             <span class="field__control">
               <label class="toggle">Required<input type="checkbox" name="land" value="1"><span class="toggle__track"></span></label>
             </span>
@@ -232,14 +222,14 @@
 
       <!-- Results count & sort toolbar -->
       <div class="listing-toolbar">
-        <p class="listing-toolbar__count" aria-live="polite" data-results-count>15 properties</p>
+        <p class="listing-toolbar__count" aria-live="polite" data-results-count>0 properties</p>
         <div class="listing-toolbar__controls">
           <button class="filter-reset" type="button" data-filter-reset hidden>Reset filters</button>
           <div class="listing-toolbar__sort">
             <label for="sort-select">Sort by</label>
             <span class="field__control">
               <select class="field__select" id="sort-select" name="sort" data-sort-select>
-                <option value="featured">Featured</option>
+                <option value="default">Newest</option>
                 <option value="price-asc">Price: low to high</option>
                 <option value="price-desc">Price: high to low</option>
                 <option value="area-desc">Area: largest first</option>

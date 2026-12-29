@@ -67,7 +67,8 @@
     <a class="logo" href="index.html" aria-label="Vejer Properties &mdash; home"><svg width="110" height="37" viewBox="0 0 720.63 244.49" aria-hidden="true"><use href="#logo-mark"/></svg></a>
     <nav class="ds-topbar__meta" aria-label="Prototype views">
       <a class="text-link" href="index.html">Homepage</a>
-      <a class="text-link" href="properties.html">Properties Grid</a>
+      <a class="text-link" href="for-sale.html">For Sale</a>
+      <a class="text-link" href="for-rent.html">For Rent</a>
       <a class="text-link" href="property.html?ref=DLZ18">Single Property</a>
       <a class="text-link" href="contact.html">Contact</a>
     </nav>
@@ -91,9 +92,9 @@
     <a href="#cards">Category cards</a>
     <a href="#property-cards">Property cards</a>
     <a href="#filters">Filter &amp; sort panel</a>
-    <a href="#media-gallery">Gallery &amp; 9:16 video</a>
+    <a href="#media-gallery">Gallery &amp; fullscreen lightbox</a>
     <a href="#specs">Specs &amp; legal note</a>
-    <a href="#enquiry-card">Agent card &amp; map modal</a>
+    <a href="#enquiry-card">Agent enquiry card</a>
     <span class="ds-toc__group">Editorial &amp; Footer</span>
     <a href="#testimonials">Testimonials</a>
     <a href="#footer">Footer variants</a>
@@ -113,7 +114,7 @@
       <div class="ds-scale">
         <button type="button" class="swatch" data-hex="--color-pure-white" style="background:var(--color-pure-white)"><span class="swatch__name">Pure White</span><code class="ds-code">--color-pure-white</code><span class="swatch__hex" aria-live="polite">#FFFFFF</span><span class="swatch__use">Page canvas, scrolled header, For Sale badge</span></button>
         <button type="button" class="swatch" data-hex="--color-soft-alabaster" style="background:var(--color-soft-alabaster)"><span class="swatch__name">Soft Alabaster</span><code class="ds-code">--color-soft-alabaster</code><span class="swatch__hex" aria-live="polite">#FDFBF9</span><span class="swatch__use">Subtle panel &amp; filter ground</span></button>
-        <button type="button" class="swatch" data-hex="--color-light-linen" style="background:var(--color-light-linen)"><span class="swatch__name">Light Linen</span><code class="ds-code">--color-light-linen</code><span class="swatch__hex" aria-live="polite">#FCF8F5</span><span class="swatch__use">Warm transitional tag &amp; featured ground</span></button>
+        <button type="button" class="swatch" data-hex="--color-light-linen" style="background:var(--color-light-linen)"><span class="swatch__name">Light Linen</span><code class="ds-code">--color-light-linen</code><span class="swatch__hex" aria-live="polite">#FCF8F5</span><span class="swatch__use">Warm transitional tag ground</span></button>
         <button type="button" class="swatch" data-hex="--color-warm-ivory" style="background:var(--color-warm-ivory)"><span class="swatch__name">Warm Ivory</span><code class="ds-code">--color-warm-ivory</code><span class="swatch__hex" aria-live="polite">#FAF5F1</span><span class="swatch__use">Alternating section ground, For Rent badge</span></button>
         <button type="button" class="swatch" data-hex="--color-cream" style="background:var(--color-cream)"><span class="swatch__name">Cream</span><code class="ds-code">--color-cream</code><span class="swatch__hex" aria-live="polite">#F3EBE2</span><span class="swatch__use">Editorial quotes &amp; testimonials ground</span></button>
       </div>
@@ -200,13 +201,13 @@
 
     <!-- 06 · Actions & Badges -->
     <section class="ds-section" id="actions" aria-labelledby="actions-title">
-      <header><h2 class="t-h2" id="actions-title">Buttons, links, badges &amp; tags</h2><p>Primary actions, status badges, discreet Featured indicator, outdoor feature tags and floating Back-to-top control.</p></header>
+      <header><h2 class="t-h2" id="actions-title">Buttons, links, badges &amp; tags</h2><p>Primary actions, status badges, high-contrast RESERVED / REDUCED market notices, outdoor feature tags and floating Back-to-top control.</p></header>
       <div class="ds-panel ds-row">
         <button class="btn btn--primary" type="button">Primary <svg class="icon icon--xs" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
         <button class="btn btn--accent" type="button">Accent</button>
         <button class="btn btn--secondary" type="button">Secondary</button>
         <button class="btn btn--primary btn--sm" type="button">Small</button>
-        <a class="text-link" href="properties.html">View properties <svg class="icon icon--xs" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+        <a class="text-link" href="for-sale.html">View properties <svg class="icon icon--xs" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
         <a class="pill-link" href="contact.html">Contact office <svg class="icon icon--xs" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
         <button class="icon-btn" type="button" aria-label="Previous (disabled example)" disabled><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg></button>
         <button class="back-to-top back-to-top--static" type="button"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-up"/></svg><span>Back to top</span></button>
@@ -216,7 +217,8 @@
         <span class="badge badge--sale">For Sale</span>
         <span class="badge badge--rent">For Rent</span>
         <span class="badge badge--sold">Sold</span>
-        <span class="badge badge--featured">Featured</span>
+        <span class="badge badge--reserved">Reserved</span>
+        <span class="badge badge--reduced">Reduced</span>
         <span class="property-tag">Roof terrace</span>
         <span class="property-tag">Patio</span>
       </div>
@@ -252,8 +254,8 @@
                 <a class="logo site-header__logo" href="index.html" aria-label="Vejer Properties — home"><svg width="146" height="50" viewBox="0 0 720.63 244.49" aria-hidden="true"><use href="#logo-mark"/></svg></a>
                 <nav class="site-header__nav" aria-label="Sample transparent navigation">
                   <ul role="list">
-                    <li><a href="properties.html?status=for-sale">For Sale</a></li>
-                    <li><a href="properties.html?status=for-rent">For Rent</a></li>
+                    <li><a href="for-sale.html">For Sale</a></li>
+                    <li><a href="for-rent.html">For Rent</a></li>
                     <li><a href="properties.html?status=sold">Sold</a></li>
                     <li><a href="index.html#about">About</a></li>
                     <li><a href="contact.html">Contact</a></li>
@@ -282,8 +284,8 @@
                 <a class="logo site-header__logo" href="index.html" aria-label="Vejer Properties — home"><svg width="146" height="50" viewBox="0 0 720.63 244.49" aria-hidden="true"><use href="#logo-mark"/></svg></a>
                 <nav class="site-header__nav" aria-label="Sample scrolled navigation">
                   <ul role="list">
-                    <li><a href="properties.html?status=for-sale" aria-current="page">For Sale</a></li>
-                    <li><a href="properties.html?status=for-rent">For Rent</a></li>
+                    <li><a href="for-sale.html" aria-current="page">For Sale</a></li>
+                    <li><a href="for-rent.html">For Rent</a></li>
                     <li><a href="properties.html?status=sold">Sold</a></li>
                     <li><a href="index.html#about">About</a></li>
                     <li><a href="contact.html">Contact</a></li>
@@ -305,36 +307,17 @@
       </div>
     </section>
 
-    <!-- 09 · Search bars -->
+    <!-- 09 · Search bar -->
     <section class="ds-section" id="search-bars" aria-labelledby="search-bars-title">
-      <header><h2 class="t-h2" id="search-bars-title">Property search bars</h2><p>Compact Hero search and Extended detailed property finder. On live pages these forward query parameters directly to the Properties Grid.</p></header>
-      <h3 class="ds-sub">Compact</h3>
+      <header><h2 class="t-h2" id="search-bars-title">Property search bar</h2><p>Single compact search bar inside the Homepage Hero. Price options switch automatically between purchase thresholds and nightly rental rates, routing directly to For Sale, For Rent or Sold archives.</p></header>
       <div class="ds-preview" role="region" aria-label="Compact search bar" tabindex="0">
         <div class="ds-preview__canvas">
           <form class="search-bar" role="search" aria-label="Compact search demo" data-search data-search-demo>
             <label class="field"><span class="field__label">Category</span><span class="field__control"><select class="field__select"><option>For Sale</option><option>For Rent</option><option>Sold</option></select><svg class="icon field__chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg></span></label>
-            <label class="field"><span class="field__label">Location</span><span class="field__control"><select class="field__select"><option>Vejer de la Frontera</option><option>El Palmar</option><option>Countryside</option></select><svg class="icon field__chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg></span></label>
-            <label class="field"><span class="field__label">Property type</span><span class="field__control"><select class="field__select"><option>Townhouse</option><option>Casa Patio</option><option>Finca / Cortijo</option></select><svg class="icon field__chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg></span></label>
+            <label class="field"><span class="field__label">Location</span><span class="field__control"><select class="field__select"><option>All Vejer</option><option>Casco Antiguo / Old Town</option><option>La Noria / New Town</option></select><svg class="icon field__chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg></span></label>
+            <label class="field"><span class="field__label">Property type</span><span class="field__control"><select class="field__select"><option>Townhouse</option><option>Casa Patio</option><option>Villa</option></select><svg class="icon field__chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg></span></label>
             <label class="field"><span class="field__label">Price up to</span><span class="field__control"><select class="field__select"><option>€500,000</option><option>€750,000</option></select><svg class="icon field__chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg></span></label>
             <button class="btn btn--primary search-bar__submit" type="submit">Search properties <svg class="icon icon--xs" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
-          </form>
-        </div>
-      </div>
-      <h3 class="ds-sub">Extended</h3>
-      <div class="ds-preview" role="region" aria-label="Extended search bar" tabindex="0">
-        <div class="ds-preview__canvas">
-          <form class="search-bar search-bar--extended" role="search" aria-label="Extended search demo" data-search data-search-demo>
-            <label class="field"><span class="field__label">Category</span><span class="field__control"><select class="field__select"><option>For Sale</option><option>For Rent</option></select><svg class="icon field__chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg></span></label>
-            <label class="field"><span class="field__label">Location</span><span class="field__control"><select class="field__select"><option>All locations</option><option>Vejer Old Town</option></select><svg class="icon field__chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg></span></label>
-            <label class="field"><span class="field__label">Property type</span><span class="field__control"><select class="field__select"><option>All types</option><option>Townhouse</option></select><svg class="icon field__chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg></span></label>
-            <label class="field"><span class="field__label">Max. price</span><span class="field__control"><select class="field__select"><option>Any price</option><option>Up to €500,000</option></select><svg class="icon field__chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg></span></label>
-            <label class="field"><span class="field__label">Min. bedrooms</span><span class="field__control"><select class="field__select"><option>Any</option><option>2+ bedrooms</option></select><svg class="icon field__chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg></span></label>
-            <label class="field"><span class="field__label">Min. area (m²)</span><span class="field__control"><select class="field__select"><option>Any</option><option>120+ m²</option></select><svg class="icon field__chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg></span></label>
-            <div class="field"><span class="field__label">Roof terrace</span><span class="field__control"><label class="toggle">Required<input type="checkbox"><span class="toggle__track"></span></label></span></div>
-            <div class="field"><span class="field__label">Land / patio</span><span class="field__control"><label class="toggle">Required<input type="checkbox"><span class="toggle__track"></span></label></span></div>
-            <div class="search-bar__actions">
-              <button class="btn btn--primary" type="submit">Find properties <svg class="icon icon--xs" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
-            </div>
           </form>
         </div>
       </div>
@@ -342,37 +325,37 @@
 
     <!-- 10 · Category cards -->
     <section class="ds-section" id="cards" aria-labelledby="cards-title">
-      <header><h2 class="t-h2" id="cards-title">Property category cards</h2><p>Three portfolio pillars linking directly to filtered views of the Properties Grid.</p></header>
+      <header><h2 class="t-h2" id="cards-title">Property category cards</h2><p>Three portfolio pillars linking directly to For Sale, For Rent and Sold listings.</p></header>
       <div class="portfolio__grid ds-cards">
         <article class="card-category">
-          <a class="card-category__media" href="properties.html?status=for-sale"><img src="assets/img/casa-basilea.jpg" alt="Whitewashed terrace overlooking Vejer" loading="lazy" width="1400" height="1050"><span class="badge badge--sale card-category__badge">For Sale</span></a>
-          <div class="card-category__body"><h3 class="t-h3">For Sale</h3><p class="card-category__text">Authentic townhouses, casas patio, countryside fincas and coastal villas.</p><a class="text-link" href="properties.html?status=for-sale">View properties for sale <svg class="icon icon--xs" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div>
+          <a class="card-category__media" href="for-sale.html"><img src="assets/img/casa-basilea.jpg" alt="Whitewashed terrace overlooking Vejer" loading="lazy" width="1400" height="1050"><span class="badge badge--sale card-category__badge">For Sale</span></a>
+          <div class="card-category__body"><h3 class="t-h3">For Sale</h3><p class="card-category__text">Authentic townhouses, casas patio and villas in Casco Antiguo and La Noria.</p><a class="text-link" href="for-sale.html">View properties for sale <svg class="icon icon--xs" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div>
         </article>
         <article class="card-category">
-          <a class="card-category__media" href="properties.html?status=for-rent"><img src="assets/img/casa-ari.jpg" alt="Shaded patio of Casa Ari" loading="lazy" width="1400" height="933"><span class="badge badge--rent card-category__badge">For Rent</span></a>
-          <div class="card-category__body"><h3 class="t-h3">For Rent</h3><p class="card-category__text">Selected holiday properties and courtyard retreats with private roof terraces.</p><a class="text-link" href="properties.html?status=for-rent">Browse holiday rentals <svg class="icon icon--xs" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div>
+          <a class="card-category__media" href="for-rent.html"><img src="assets/img/casa-ari.jpg" alt="Shaded patio of Casa Ari" loading="lazy" width="1400" height="933"><span class="badge badge--rent card-category__badge">For Rent</span></a>
+          <div class="card-category__body"><h3 class="t-h3">For Rent</h3><p class="card-category__text">Selected holiday properties and courtyard retreats with private roof terraces.</p><a class="text-link" href="for-rent.html">Browse holiday rentals <svg class="icon icon--xs" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div>
         </article>
         <article class="card-category">
           <a class="card-category__media" href="properties.html?status=sold"><img src="assets/img/casa-vistas.jpg" alt="Roof terrace of Casa Vistas" loading="lazy" width="1400" height="1050"><span class="badge badge--sold card-category__badge">Sold</span></a>
-          <div class="card-category__body"><h3 class="t-h3">Sold</h3><p class="card-category__text">Selected townhouses, casas patio and countryside properties sold through our Vejer office.</p><a class="text-link" href="properties.html?status=sold">Explore sold properties <svg class="icon icon--xs" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div>
+          <div class="card-category__body"><h3 class="t-h3">Sold</h3><p class="card-category__text">Selected townhouses, casas patio and villas sold through our Vejer office.</p><a class="text-link" href="properties.html?status=sold">Explore sold properties <svg class="icon icon--xs" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div>
         </article>
       </div>
     </section>
 
-    <!-- 11 · Property cards (NEW) -->
+    <!-- 11 · Property cards -->
     <section class="ds-section" id="property-cards" aria-labelledby="property-cards-title">
-      <header><h2 class="t-h2" id="property-cards-title">Property cards</h2><p>3-column archive cards displaying status, discreet Featured tag, price, built area, separate bedrooms and bathrooms, and conditional terrace or patio/land tags.</p></header>
+      <header><h2 class="t-h2" id="property-cards-title">Property cards</h2><p>3-column archive cards displaying status, optional REDUCED / RESERVED notice, price (with previous price strikethrough when reduced, or exact nightly rate for rentals), key specs and outdoor feature tags.</p></header>
       <div class="property-grid ds-cards">
-        <article class="card-property" data-featured="true">
+        <article class="card-property">
           <a class="card-property__media" href="property.html?ref=DLZ33">
             <img src="assets/img/casa-basilea.jpg" alt="Whitewashed roof terrace of Casa Basilea" width="1400" height="1050" loading="lazy">
-            <div class="card-property__badges"><span class="badge badge--sale">For Sale</span><span class="badge badge--featured">Featured</span></div>
+            <div class="card-property__badges"><span class="badge badge--sale">For Sale</span><span class="badge badge--reduced">Reduced</span></div>
           </a>
           <div class="card-property__body">
             <div class="card-property__head">
               <h3 class="card-property__title"><a href="property.html?ref=DLZ33">Casa Basilea</a></h3>
-              <p class="card-property__location">Vejer Old Town &middot; Ref. DLZ33</p>
-              <p class="card-property__price">€395,000</p>
+              <p class="card-property__location">Casco Antiguo / Old Town &middot; Ref. DLZ33</p>
+              <div class="card-property__price-row"><p class="card-property__price">€395,000</p><span class="price-old">€425,000</span></div>
             </div>
             <dl class="card-property__specs">
               <div><dt class="visually-hidden">Area</dt><dd><strong>148</strong> m²</dd></div>
@@ -383,41 +366,41 @@
           </div>
         </article>
 
-        <article class="card-property" data-featured="true">
+        <article class="card-property">
           <a class="card-property__media" href="property.html?ref=DLZ18">
             <img src="assets/img/casa-juderia.jpg" alt="Sunlit courtyard of Casa Judería 5" width="1600" height="799" loading="lazy">
-            <div class="card-property__badges"><span class="badge badge--rent">For Rent</span><span class="badge badge--featured">Featured</span></div>
+            <div class="card-property__badges"><span class="badge badge--rent">For Rent</span></div>
           </a>
           <div class="card-property__body">
             <div class="card-property__head">
               <h3 class="card-property__title"><a href="property.html?ref=DLZ18">Casa Judería 5</a></h3>
-              <p class="card-property__location">Vejer Old Town &middot; Ref. DLZ18</p>
-              <p class="card-property__price">From €185 / night</p>
+              <p class="card-property__location">Casco Antiguo / Old Town &middot; Ref. DLZ18</p>
+              <div class="card-property__price-row"><p class="card-property__price">€185 / night</p></div>
             </div>
             <dl class="card-property__specs">
-              <div><dt class="visually-hidden">Area</dt><dd><strong>130</strong> m²</dd></div>
               <div><dt class="visually-hidden">Bedrooms</dt><dd><strong>3</strong> bedrooms</dd></div>
-              <div><dt class="visually-hidden">Bathrooms</dt><dd><strong>2</strong> bathrooms</dd></div>
+              <div><dt class="visually-hidden">Guests</dt><dd><strong>Up to 6</strong> guests</dd></div>
+              <div><dt class="visually-hidden">Area</dt><dd><strong>130</strong> m²</dd></div>
             </dl>
             <ul class="card-property__tags" role="list"><li class="property-tag">Roof terrace</li><li class="property-tag">Patio</li></ul>
           </div>
         </article>
 
-        <article class="card-property" data-featured="false">
-          <a class="card-property__media" href="property.html?ref=DLZ09">
-            <img src="assets/img/casa-vistas.jpg" alt="Roof terrace of Casa Vistas" width="1400" height="1050" loading="lazy">
-            <div class="card-property__badges"><span class="badge badge--sold">Sold</span></div>
+        <article class="card-property">
+          <a class="card-property__media" href="property.html?ref=DLZ41">
+            <img src="assets/img/casa-cielo.jpg" alt="Living room and terrace of Casa Cielo" width="1312" height="986" loading="lazy">
+            <div class="card-property__badges"><span class="badge badge--sale">For Sale</span><span class="badge badge--reserved">Reserved</span></div>
           </a>
           <div class="card-property__body">
             <div class="card-property__head">
-              <h3 class="card-property__title"><a href="property.html?ref=DLZ09">Casa Vistas</a></h3>
-              <p class="card-property__location">Vejer Old Town &middot; Ref. DLZ09</p>
-              <p class="card-property__price card-property__price--sold">Sold</p>
+              <h3 class="card-property__title"><a href="property.html?ref=DLZ41">Casa Cielo</a></h3>
+              <p class="card-property__location">Casco Antiguo / Old Town &middot; Ref. DLZ41</p>
+              <div class="card-property__price-row"><p class="card-property__price">€540,000</p></div>
             </div>
             <dl class="card-property__specs">
-              <div><dt class="visually-hidden">Area</dt><dd><strong>162</strong> m²</dd></div>
-              <div><dt class="visually-hidden">Bedrooms</dt><dd><strong>3</strong> bedrooms</dd></div>
-              <div><dt class="visually-hidden">Bathrooms</dt><dd><strong>2</strong> bathrooms</dd></div>
+              <div><dt class="visually-hidden">Area</dt><dd><strong>195</strong> m²</dd></div>
+              <div><dt class="visually-hidden">Bedrooms</dt><dd><strong>4</strong> bedrooms</dd></div>
+              <div><dt class="visually-hidden">Bathrooms</dt><dd><strong>3</strong> bathrooms</dd></div>
             </dl>
             <ul class="card-property__tags" role="list"><li class="property-tag">Roof terrace</li><li class="property-tag">Patio</li></ul>
           </div>
@@ -425,25 +408,25 @@
       </div>
     </section>
 
-    <!-- 12 · Filter & sort panel (NEW) -->
+    <!-- 12 · Filter & sort panel -->
     <section class="ds-section" id="filters" aria-labelledby="filters-title">
-      <header><h2 class="t-h2" id="filters-title">Filter &amp; sort toolbar</h2><p>Always-visible archive filter panel paired with a live results counter, reset action and sort selector. <a class="text-link" href="properties.html">Try live archive <svg class="icon icon--xs" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></p></header>
+      <header><h2 class="t-h2" id="filters-title">Filter &amp; sort toolbar</h2><p>Visible on desktop and collapsed behind a toggle button on mobile. Locations are limited to Casco Antiguo / Old Town and La Noria / New Town. <a class="text-link" href="for-sale.html">For Sale <svg class="icon icon--xs" aria-hidden="true"><use href="#i-arrow-right"/></svg></a> <a class="text-link" href="for-rent.html">For Rent <svg class="icon icon--xs" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></p></header>
       <div class="filter-panel">
         <div class="filter-panel__grid">
-          <label class="field"><span class="field__label">Category</span><span class="field__control"><select class="field__select"><option>All categories</option><option>For Sale</option><option>For Rent</option><option>Sold</option></select><svg class="icon field__chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg></span></label>
-          <label class="field"><span class="field__label">Location</span><span class="field__control"><select class="field__select"><option>All locations</option><option>Vejer Old Town</option><option>El Palmar</option></select><svg class="icon field__chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg></span></label>
+          <label class="field"><span class="field__label">Location</span><span class="field__control"><select class="field__select"><option>All locations</option><option>Casco Antiguo / Old Town</option><option>La Noria / New Town</option></select><svg class="icon field__chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg></span></label>
+          <label class="field"><span class="field__label">Max. price / night</span><span class="field__control"><select class="field__select"><option>Any price</option><option>Up to €150 / night</option><option>Up to €250 / night</option></select><svg class="icon field__chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg></span></label>
           <div class="field"><span class="field__label">Roof terrace</span><span class="field__control"><label class="toggle">Required<input type="checkbox"><span class="toggle__track"></span></label></span></div>
-          <div class="field"><span class="field__label">Land / patio</span><span class="field__control"><label class="toggle">Required<input type="checkbox"><span class="toggle__track"></span></label></span></div>
+          <div class="field"><span class="field__label">Patio / garden</span><span class="field__control"><label class="toggle">Required<input type="checkbox"><span class="toggle__track"></span></label></span></div>
         </div>
       </div>
       <div class="listing-toolbar">
-        <p class="listing-toolbar__count"><strong>15</strong> properties</p>
+        <p class="listing-toolbar__count"><strong>7</strong> properties</p>
         <div class="listing-toolbar__controls">
           <button class="filter-reset" type="button">Reset filters</button>
           <div class="listing-toolbar__sort">
             <label for="ds-sort-demo">Sort by</label>
             <span class="field__control">
-              <select class="field__select" id="ds-sort-demo"><option>Featured</option><option>Price: low to high</option><option>Area: largest first</option></select>
+              <select class="field__select" id="ds-sort-demo"><option>Newest</option><option>Price: low to high</option><option>Area: largest first</option></select>
               <svg class="icon field__chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg>
             </span>
           </div>
@@ -451,29 +434,21 @@
       </div>
     </section>
 
-    <!-- 13 · Media Gallery + 9:16 Vertical Video (NEW) -->
+    <!-- 13 · Media Gallery & slim fullscreen lightbox -->
     <section class="ds-section" id="media-gallery" aria-labelledby="media-gallery-title">
-      <header><h2 class="t-h2" id="media-gallery-title">Media gallery &amp; 9:16 vertical video</h2><p>Architectural photo grid with native 9:16 vertical walkthrough video support and keyboard-accessible fullscreen lightbox.</p></header>
-      <div class="property-gallery property-gallery--with-video">
+      <header><h2 class="t-h2" id="media-gallery-title">Media gallery &amp; fullscreen lightbox</h2><p>Desktop displays a clean 3-photo grid with no inline video tile. Clicking any photo opens the slim fullscreen lightbox containing additional photos and vertical video (full-bleed on mobile) with fixed navigation buttons and tap-to-zoom horizontal panning for landscape photos.</p></header>
+      <div class="property-gallery">
         <button class="gallery-tile gallery-tile--lead" type="button" data-ds-lightbox-demo="0" aria-label="Open photo in lightbox">
           <img src="assets/img/casa-juderia.jpg" alt="Sunlit courtyard of Casa Judería 5" width="1600" height="799" loading="lazy">
-          <span class="gallery-tile__pill"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-expand"/></svg>Open Lightbox</span>
+          <span class="gallery-tile__pill"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-expand"/></svg>Photos &amp; video (3)</span>
         </button>
         <div class="property-gallery__stack">
-          <button class="gallery-tile gallery-tile--sub" type="button" data-ds-lightbox-demo="2" aria-label="Open terrace photo in lightbox">
+          <button class="gallery-tile gallery-tile--sub" type="button" data-ds-lightbox-demo="1" aria-label="Open terrace photo in lightbox">
             <img src="assets/img/casa-basilea.jpg" alt="Whitewashed Vejer roof terrace" width="1400" height="1050" loading="lazy">
           </button>
-          <button class="gallery-tile gallery-tile--sub" type="button" data-ds-lightbox-demo="0" aria-label="Open patio photo in lightbox">
+          <button class="gallery-tile gallery-tile--sub" type="button" data-ds-lightbox-demo="2" aria-label="Open video walkthrough in lightbox">
             <img src="assets/img/casa-ari.jpg" alt="Shaded courtyard seating" width="1400" height="933" loading="lazy">
           </button>
-        </div>
-        <div class="gallery-video">
-          <span class="gallery-video__badge">9:16 Walkthrough</span>
-          <video class="gallery-video__media" src="assets/video/casa-juderia-walkthrough.mp4" poster="assets/img/casa-juderia.jpg" playsinline muted loop preload="metadata"></video>
-          <div class="gallery-video__overlay">
-            <button class="gallery-video__btn" type="button" data-ds-video-toggle aria-pressed="false"><svg class="icon icon--xs" aria-hidden="true"><use href="#i-play"/></svg><span>Play tour</span></button>
-            <button class="gallery-video__btn" type="button" data-ds-lightbox-demo="1" aria-label="Open vertical video in fullscreen"><svg class="icon icon--xs" aria-hidden="true"><use href="#i-expand"/></svg></button>
-          </div>
         </div>
       </div>
     </section>
@@ -508,9 +483,9 @@
       </div>
     </section>
 
-    <!-- 15 · Agent enquiry card & lazy map modal (NEW) -->
+    <!-- 15 · Agent enquiry card -->
     <section class="ds-section" id="enquiry-card" aria-labelledby="enquiry-card-title">
-      <header><h2 class="t-h2" id="enquiry-card-title">Agent enquiry card &amp; lazy map modal</h2><p>Human-Agent First conversion card paired with zero-initial-payload Google Maps modal (the iframe is injected only when opened).</p></header>
+      <header><h2 class="t-h2" id="enquiry-card-title">Agent enquiry card</h2><p>Human-Agent First conversion card keeping every enquiry routed directly to the Vejer office without maps or exact street disclosures.</p></header>
       <div class="ds-grid-2">
         <div class="enquiry-card">
           <div>
@@ -523,16 +498,6 @@
               <a href="tel:+34956450889"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-phone"/></svg>+34 956 450 889</a>
               <a href="tel:+34655206482"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-phone"/></svg>+34 655 206 482</a>
             </div>
-          </div>
-        </div>
-        <div class="ds-panel">
-          <h3 class="t-h3">Lazy Google Maps modal</h3>
-          <p class="t-small t-muted" style="margin-top:10px">No external map scripts or iframes are loaded on initial page render. Opening the modal injects Google Maps Embed on demand with focus trap and Escape dismissal.</p>
-          <div class="ds-row" style="margin-top:24px">
-            <button class="btn btn--secondary btn--sm" type="button" data-map-open data-map-query="Plaza de Espana 23a, 11150 Vejer de la Frontera, Cadiz, Spain" data-map-label="De La Luz Properties Office" data-map-address="Plaza de España 23a, 11150 Vejer de la Frontera, Cádiz">
-              <svg class="icon icon--sm" aria-hidden="true"><use href="#i-map-pin"/></svg>
-              Open map modal demo
-            </button>
           </div>
         </div>
       </div>
@@ -589,8 +554,8 @@
                 <div class="site-footer__nav-col">
                   <span class="site-footer__nav-title">Explore</span>
                   <ul class="site-footer__nav-list" role="list">
-                    <li><a href="properties.html?status=for-sale">Properties for Sale</a></li>
-                    <li><a href="properties.html?status=for-rent">Holiday Rentals</a></li>
+                    <li><a href="for-sale.html">Properties for Sale</a></li>
+                    <li><a href="for-rent.html">Holiday Rentals</a></li>
                     <li><a href="properties.html?status=sold">Sold Portfolio</a></li>
                   </ul>
                 </div>
@@ -611,37 +576,21 @@
   </main>
 </div>
 
-<!-- Shared interactive modals for DS live demos -->
-<div class="modal" role="dialog" aria-modal="true" aria-labelledby="ds-map-title" data-map-modal hidden>
-  <div class="modal__backdrop" aria-hidden="true"></div>
-  <div class="modal__dialog">
-    <header class="modal__header">
-      <div><h2 class="modal__title" id="ds-map-title" data-map-title>Location</h2><p class="modal__subtitle" data-map-subtitle></p></div>
-      <button class="modal__close" type="button" aria-label="Close map" data-modal-close><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
-    </header>
-    <div class="modal__body" data-map-container></div>
-    <footer class="modal__footer">
-      <a class="text-link" href="https://www.google.com/maps" target="_blank" rel="noopener" data-map-external>Open in Google Maps <svg class="icon icon--xs" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
-    </footer>
-  </div>
-</div>
-
+<!-- Shared slim fullscreen lightbox modal for DS live demo -->
 <div class="modal modal--lightbox" role="dialog" aria-modal="true" aria-label="Media gallery demo" data-lightbox-modal hidden>
   <div class="modal__backdrop" aria-hidden="true"></div>
   <div class="modal__dialog">
-    <header class="modal__header">
-      <h2 class="modal__title">Gallery</h2>
-      <button class="modal__close" type="button" aria-label="Close gallery" data-modal-close><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
-    </header>
-    <div class="lightbox__stage" data-lightbox-stage></div>
-    <footer class="lightbox__nav">
-      <p class="lightbox__caption" data-lightbox-caption></p>
-      <div class="lightbox__controls">
-        <span class="lightbox__count" aria-live="polite" data-lightbox-count>01 / 03</span>
-        <button class="icon-btn" type="button" aria-label="Previous slide" data-lightbox-prev><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg></button>
-        <button class="icon-btn" type="button" aria-label="Next slide" data-lightbox-next><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
-      </div>
-    </footer>
+    <span class="lightbox__count" aria-live="polite" data-lightbox-count>01 / 03</span>
+    <button class="lightbox__fixed-btn lightbox__close" type="button" aria-label="Close gallery" data-modal-close>
+      <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+    </button>
+    <button class="lightbox__fixed-btn lightbox__prev" type="button" aria-label="Previous media" data-lightbox-prev>
+      <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg>
+    </button>
+    <button class="lightbox__fixed-btn lightbox__next" type="button" aria-label="Next media" data-lightbox-next>
+      <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+    </button>
+    <div class="lightbox__stage" data-lightbox-stage data-zoomed="false"></div>
   </div>
 </div>
 

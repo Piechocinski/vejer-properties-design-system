@@ -32,7 +32,7 @@
   /* -- Semantic aliases ----------------------------------------------------- */
   --surface-page: var(--color-pure-white);     /* Default page background */
   --surface-subtle: var(--color-soft-alabaster); /* Subtle panel & filter ground */
-  --surface-linen: var(--color-light-linen);   /* Warm transitional tag & featured ground */
+  --surface-linen: var(--color-light-linen);   /* Warm transitional tag ground */
   --surface-alt: var(--color-warm-ivory);      /* Alternating sections */
   --surface-quote: var(--color-cream);         /* Testimonials */
   --text-heading: var(--color-deep-navy);      /* Headings */

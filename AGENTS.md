@@ -72,74 +72,50 @@ Szczegółowe tokeny kolorów, typografii, odstępów i komponentów BEM znajduj
 
 ### 3.1. Strona główna (wzorzec zrealizowany w `index.html`)
 1. **Nagłówek (`.site-header`):** logo (`#logo-mark`), menu główne (`For Sale`, `For Rent`, `Sold`, `About`, `Contact`), szybki kontakt (telefon + e-mail) oraz przełącznik języka (`ES / EN`, `.lang-switch`). Nad Hero przezroczysty, po przewinięciu białe tło z dolną linią `--color-hairline`.
-2. **Hero section (`.hero`):** pełnoekranowe zdjęcie nieruchomości, eyebrow, dwuwierszowy nagłówek, lead, przyciski CTA oraz kompaktowa **wyszukiwarka nieruchomości** (`.search-bar`: Kategoria, Lokalizacja, Typ nieruchomości, Cena maksymalna).
-3. **3 kategorie oferty (`#portfolio`):** układ 3 kart (`.card-category`): *Sprzedaż* (`For Sale`), *Na wynajem* (`For Rent`), *Sprzedane* (`Sold`).
+2. **Hero section (`.hero`):** pełnoekranowe zdjęcie nieruchomości, eyebrow, dwuwierszowy nagłówek, lead, przyciski CTA oraz **jedyna na stronie głównej kompaktowa wyszukiwarka nieruchomości** (`.search-bar`: Kategoria, Lokalizacja — wyłącznie `Casco Antiguo / Old Town` i `La Noria / New Town`, Typ nieruchomości, Cena maksymalna przełączana dynamicznie między progami zakupu a stawkami za noc).
+3. **3 kategorie oferty (`#portfolio`):** układ 3 kart (`.card-category`): *Sprzedaż* (`for-sale.html`), *Na wynajem* (`for-rent.html`), *Sprzedane* (`properties.html?status=sold`).
 4. **Sekcja „O nas” (`#about`):** treści zredagowane wg sekcji 1.4, kluczowe fakty (`15+ lat`, `End-to-end`, `Plaza de España`), zdjęcie oraz bezpośredni odnośnik do **Instagrama** (`@vejerproperties`).
 5. **Karuzela opinii klientów (`.section--quote`):** karty referencji (`.card-testimonial`) ze sterowaniem klawiaturą, przyciskami poprzedni/następny i licznikiem `01 / 03`.
-6. **Rozszerzona wyszukiwarka nieruchomości (`.search-bar--extended`):** powtórzona wyszukiwarka wzbogacona o dodatkowe parametry:
-   * minimalna liczba sypialni (`Min. bedrooms`),
-   * minimalny metraż (`Min. area m²`),
-   * czy posiada taras na dachu (`Roof terrace` — przełącznik `.toggle`),
-   * czy posiada ziemię / działkę (`Land / plot` — przełącznik `.toggle`),
-   * kategoria, lokalizacja i maksymalny budżet.
-7. **Stopka (`.site-footer`):** logo, krótki opis i pełne dane kontaktowe biura (adres, godziny, telefony, e-mail), powtórzony link do **Instagrama**, wbudowany **formularz kontaktowy** oraz dolny pasek prawny z przełącznikiem języka.
+6. **Stopka (`.site-footer`):** logo, krótki opis i pełne dane kontaktowe biura (adres, godziny, telefony, e-mail), powtórzony link do **Instagrama**, wbudowany **formularz kontaktowy** oraz dolny pasek prawny z przełącznikiem języka.
 
-### 3.2. Strona siatki nieruchomości (Listing / Archiwum)
-1. **Widoczny panel filtrów i sortowania + układ 3 kolumn:**
-   * Zawsze widoczny, czytelny panel filtrów (spójny z parametrami wyszukiwarki: kategoria/status, lokalizacja, typ, budżet, min. sypialnie, min. metraż, taras, ziemia) oraz selektor sortowania (np. domyślnie wyróżnione i najnowsze, cena rosnąco, cena malejąco, metraż) i licznik znalezionych ofert.
-   * Siatka kart w układzie **3 równych kolumn** (`grid-template-columns: repeat(3, minmax(0, 1fr))`, `gap: var(--space-5)`) na desktopie (2 kolumny na tablecie, 1 na telefonie).
-2. **Nieruchomości wyróżnione na początku listy:**
-   * Oferty z aktywną flagą *Wyróżniona* (`is_featured`) są zawsze prezentowane na początku listy wyników (z dyskretnym, eleganckim oznaczeniem wyróżnienia, bez krzykliwych ramek), a bezpośrednio po nich ładowane są pozostałe oferty spełniające kryteria.
+### 3.2. Osobne strony siatek nieruchomości (`for-sale.html`, `for-rent.html`, `Sold`)
+1. **Osobne listy sprzedaży i wynajmu + zwijane filtry na mobile:**
+   * Sprzedaż (`for-sale.html`) prezentuje progi cenowe zakupu (`€250,000 – €1,000,000`), a wynajem (`for-rent.html`) progi **za noc** (`€150 – €350 / night`) oraz filtr liczby gości (`Guests`).
+   * Lokalizacje są uproszczone do **dwóch stref Vejer**: `Casco Antiguo / Old Town` oraz `La Noria / New Town`.
+   * Na desktopie panel filtrów jest zawsze widoczny; na urządzeniach mobilnych (`<= 760px`) jest **domyślnie zwinięty** pod przyciskiem `Filters` (`.filter-toggle`) z licznikiem aktywnych filtrów.
+   * Siatka kart w układzie **3 równych kolumn** na desktopie (2 kolumny na tablecie, 1 na telefonie).
+2. **Wyraźne komunikaty rynkowe zamiast `Featured`:**
+   * Mechanizm *Featured* został wycofany. W jego miejsce oferty mogą posiadać wyraźną plakietkę `RESERVED` (`.badge--reserved`) lub `REDUCED` (`.badge--reduced`, z przekreśloną poprzednią ceną `.price-old`).
 3. **Infinite scroll + przycisk powrotu na górę:**
-   * Automatyczne doładowywanie kolejnych porcji ofert podczas przewijania (z wykorzystaniem `IntersectionObserver`, z zachowaniem dostępności i czytelnego stanu ładowania / końca listy).
-   * Dyskretny, pływający **przycisk powrotu na górę** (*Back to top*), pojawiający się po przewinięciu pierwszego ekranu siatki.
+   * Automatyczne doładowywanie kolejnych porcji ofert podczas przewijania (`IntersectionObserver`) oraz pływający przycisk *Back to top*.
 4. **Anatomia miniaturki nieruchomości (`.card-property`):**
-   Każda karta na siatce musi prezentować w czystej hierarchii:
-   * **Zdjęcie** w stałej proporcji z plakietką statusu (`.badge--sale` / `.badge--rent` / `.badge--sold`),
-   * **Tytuł nieruchomości** (np. *Casa Basilea*) + opcjonalnie dyskretna lokalizacja pod tytułem,
-   * **Cena** (dla sprzedaży: np. `€210,000`; dla wynajmu: np. `od €150 / noc`; dla sprzedanych: oznaczenie `Sprzedano` lub ostatnia cena wg ustawienia oferty),
-   * **Metraż** (`m²`),
-   * **Osobno liczba sypialni** i **osobno liczba łazienek** (zgodnie z obecną strukturą danych agencji),
-   * **Oznaczenie posiadania tarasu** (gdy dotyczy),
-   * **Oznaczenie posiadania ziemi / podwórka / patio** (gdy dotyczy).
+   * **Zdjęcie** z plakietką statusu i opcjonalną plakietką `RESERVED` / `REDUCED`,
+   * **Tytuł nieruchomości** + strefa (`Casco Antiguo / Old Town` lub `La Noria / New Town`) i `Ref.`,
+   * **Cena** (dla sprzedaży: np. `€395,000`; dla wynajmu: **cena za noc bez słowa „From”**, np. `€185 / night`; dla sprzedanych: `Sold`),
+   * **Parametry:** dla sprzedaży metraż (`m²`), sypialnie i łazienki; dla wynajmu jasno wyeksponowane **sypialnie**, **maks. liczba gości** i metraż,
+   * **Oznaczenie posiadania tarasu** oraz **patio / ogrodu** (gdy dotyczy).
 
 ### 3.3. Strona szczegółów nieruchomości (Single Property)
-1. **Galeria zdjęć + opcjonalne pionowe wideo:**
-   * Przejrzysta galeria fotografii wysokiej jakości z możliwością pełnoekranowego podglądu (lightbox obsługiwany klawiaturą i dotykiem).
-   * Natywna obsługa **opcjonalnego pionowego wideo (format 9:16, np. spacer po nieruchomości)** — gdy oferta posiada wideo, jest ono harmonijnie wkomponowane jako dedykowany kafelek/slajd pionowy bez ciężkich zewnętrznych playerów i reklam.
-2. **Nagłówek oferty:**
-   * **Tytuł nieruchomości** + wyraźny **status** (`Na sprzedaż` / `Na wynajem` / `Sprzedano`), cena oraz numer referencyjny (`Ref.`, np. `DLZ33`).
-3. **Opis ogólny + adres z mapką ukrytą w modalu:**
-   * Redakcyjny opis nieruchomości (akapitowy, czytelny skład typograficzny).
-   * Informacja tekstowa o lokalizacji/adresie wraz z przyciskiem **„Zobacz na mapie”**, który otwiera czysty **modal z mapą**.
-   * **Zasada implementacji mapy:** mapa **nie jest widoczna ani ładowana od razu** przy wejściu na stronę. Dopiero otwarcie modala wstrzykuje lekki iframe **Google Maps Embed** wskazujący podany adres lub współrzędne nieruchomości (0 KB narzutu startowego, brak płatnego klucza JS API, wysoka celność adresowa dla historycznych uliczek Vejer i Kadyksu + bezpośredni link *„Otwórz w Google Maps”*). Modal zamykany jest klawiszem `Esc`, kliknięciem tła i przyciskiem zamknięcia, z pełną pułapką fokusu (*focus trap*).
-4. **Sekcja szczegółów technicznych (oczyszczona z narzutu dawnego motywu Houzez):**
-   Nie kopiujemy zduplikowanych boxów `Overview`/`Details` ani pustych pól z motywu Houzez (`Year Built`, `Garage`, listy przypadkowych checkboxów). Prezentujemy wyłącznie dane realnie uzupełniane w ofertach agencji:
-   * **Pola stałe:**
-     * `Numer referencyjny` (np. `DLZ33`)
-     * `Typ nieruchomości` (np. *Dom miejski / Casa Patio / Apartament / Finca / Willa / Działka*)
-     * `Lokalizacja` (np. *Vejer Old Town, El Palmar, Los Caños de Meca, Countryside*)
-     * `Metraż` (`m²`)
-     * `Sypialnie` (liczba)
-     * `Łazienki` (liczba)
-     * `Taras` (np. *Tak — taras na dachu* / *Tak* / *Nie*)
-     * `Podwórko / Ziemia` (np. *Patio / Działka* / *Nie*)
-   * **Pola kontekstowe zależne od statusu (wyświetlane tylko gdy adekwatne):**
-     * Dla ofert **`Na wynajem`**: `Maks. liczba gości` (*Sleeps*, np. *do 8 osób*).
-     * Dla ofert **`Na sprzedaż`**: `Klasa energetyczna (CEE)` (litera `A–G` lub status *W przygotowaniu / Na zapytanie*) oraz automatyczna, dyskretna 1-zdaniowa nota prawna pod specyfikacją informująca, że cena nie obejmuje podatku od zakupu (ITP), kosztów notarialnych i rejestrowych (zastępująca dotychczasowe ręczne wklejanie tej formułki na końcu każdego opisu).
-     * Opcjonalnie (tylko jeśli pole uzupełnione): `Licencja turystyczna (VFT)` — istotna w Vejer zarówno przy najmie, jak i przy sprzedaży domów inwestycyjnych.
+1. **Widok desktopowy vs mobilny:**
+   * **Desktop (`> 760px`):** klasyczny nagłówek oferty (breadcrumbs, status + `RESERVED`/`REDUCED`, `Ref.`, tytuł, strefa Vejer i cena) oraz **grid z dokładnie 3 zdjęciami** (`.property-gallery`, bez osadzonego wideo). Wideo oraz dodatkowe zdjęcia pojawiają się dopiero po kliknięciu w zdjęcie i otwarciu galerii modalnej.
+   * **Mobile (`<= 760px`):** pełnoekranowe Hero (`.property-mobile-hero`, `100svh`) pod przezroczystym menu — tłem jest wideo w pętli (jeśli oferta je posiada) lub główne zdjęcie. W lewym dolnym rogu widoczne są **wyłącznie plakietki i tytuł** (bez breadcrumbs i bez lokalizacji), a **cena oraz `Ref.`** (oraz parametry najmu) wyświetlane są niżej tuż nad opisem (`.property-mobile-meta`).
+2. **Odchudzona pełnoekranowa galeria modalna (`.modal--lightbox`):**
+   * Brak nagłówka `Gallery`, podpisów i bocznych paddingów.
+   * Przyciski zamknięcia oraz nawigacji lewo/prawo (`.lightbox__fixed-btn`) i licznik są osadzone na stałe (`position: fixed`, wyższy `z-index`).
+   * Wideo wypełnia pionowo cały ekran komórki (`100vw × 100dvh`, `object-fit: cover`).
+   * Zdjęcia poziome po kliknięciu/tapnięciu powiększają się na maksymalną wysokość ekranu (`100dvh`) z płynnym przesuwaniem palcem w prawo i lewo (ponowne tapnięcie pomniejsza); nawigacja między slajdami odbywa się przyciskami.
+3. **Brak map i dokładnych adresów:**
+   * Zrezygnowano z map i ujawniania dokładnych ulic. Nieruchomości przypisywane są wyłącznie do strefy `Casco Antiguo / Old Town` albo `La Noria / New Town`.
+4. **Sekcja szczegółów technicznych:**
+   * **Pola stałe:** `Numer referencyjny`, `Typ nieruchomości`, `Lokalizacja` (`Casco Antiguo / Old Town` lub `La Noria / New Town`), `Metraż`, `Sypialnie`, `Łazienki`, `Taras`, `Patio / Garden`.
+   * **Pola kontekstowe:** dla `Na wynajem` — `Nightly rate` i `Max. guests`; dla `Na sprzedaż` — `Klasa energetyczna (CEE)` oraz dyskretna nota prawna dot. ITP; opcjonalnie `Licencja turystyczna (VFT)`.
 5. **Kontakt z agentem przy ofercie:**
-   * Dedykowany **formularz kontaktowy** (z automatycznie zaszytym tytułem i numerem `Ref.` oglądanej oferty) oraz wyraźnie wyeksponowany, klikalny **numer telefonu** do biura/agenta (`tel:`). W przypadku statusu `Sprzedano` formularz zachęca do zapytania o podobne nieruchomości w Vejer.
+   * Dedykowany formularz kontaktowy (z automatycznie zaszytym tytułem i numerem `Ref.`) oraz klikalne numery telefonów (`tel:`).
 
 ### 3.4. Strona kontaktu
-Prosty, przejrzysty układ dwukolumnowy (bez rozpraszaczy):
-* **Formularz kontaktowy** (imię i nazwisko, e-mail, telefon opcjonalnie, temat zainteresowania: kupno / sprzedaż / wynajem / remont, treść wiadomości),
-* **Bezpośrednie dane firmy:**
-  * Numery telefonów (`+34 956 450 889`, `+34 655 206 482`),
-  * Adres e-mail (`info@vejerproperties.com`),
-  * Adres fizyczny biura (`Plaza de España 23a, 11150 Vejer de la Frontera, Cádiz`),
-  * Godziny otwarcia (`Poniedziałek – Piątek: 10:00 – 14:00`, spotkania indywidualne: `Poniedziałek – Sobota`),
-  * Odnośnik do lokalizacji biura na mapie oraz profilu Instagram `@vejerproperties`.
+Prosty, przejrzysty układ dwukolumnowy (bez mapy i bez rozpraszaczy):
+* **Formularz kontaktowy** (imię i nazwisko, e-mail, telefon opcjonalnie, temat zainteresowania, treść wiadomości),
+* **Bezpośrednie dane firmy:** telefony (`+34 956 450 889`, `+34 655 206 482`), e-mail (`info@vejerproperties.com`), tekstowy adres biura (`Plaza de España 23a, 11150 Vejer de la Frontera, Cádiz`), godziny otwarcia oraz link do Instagrama `@vejerproperties`.
 
 ---
 

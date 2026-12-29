@@ -1,6 +1,6 @@
 # Vejer Properties — Design System
 
-Open `design-system.html` from the same directory as `index.html`, `properties.html`, `property.html` and `contact.html`. The baseline desktop target is 1440 px, with responsive breakpoints for tablet (`<= 1024px`) and mobile (`<= 760px`), and zero build step. A local HTTP server is recommended for testing clipboard access, video playback and browser behavior.
+Open `design-system.html` from the same directory as `index.html`, `for-sale.html`, `for-rent.html`, `properties.html`, `property.html` and `contact.html`. The baseline desktop target is 1440 px, with responsive breakpoints for tablet (`<= 1024px`) and mobile (`<= 760px`), and zero build step. A local HTTP server is recommended for testing clipboard access, video playback and browser behavior.
 
 ## Architecture
 
@@ -9,17 +9,17 @@ Open `design-system.html` from the same directory as `index.html`, `properties.h
 - `css/components.css`: shared BEM components used across all prototype views.
 - `css/pages.css`: page compositions (Homepage, Properties Grid, Single Property, Contact) and `.ds-*` catalogue layout.
 - `js/properties-data.js`: prototype property dataset mirroring the Stage 2 WordPress `property` CPT model.
-- `js/main.js`: vanilla JS interactions bound exclusively via `data-*` attributes (filtering, infinite scroll, dynamic property detail hydration, gallery/9:16 video lightbox, zero-initial-payload Google Maps modal, mobile menu drawer and accessibility announcements). Language switching (`ES / EN`) and form submissions remain prototype-only in Stage 1.
+- `js/main.js`: vanilla JS interactions bound exclusively via `data-*` attributes (dynamic Hero search price options & routing, fixed-status filtering with guest capacity and collapsible mobile panel, infinite scroll, dynamic property detail hydration with mobile full-viewport Hero and 3-photo desktop gallery, slim fullscreen lightbox with full-bleed vertical video and tap-to-zoom landscape panning, mobile menu drawer and accessibility announcements). Language switching (`ES / EN`) and form submissions remain prototype-only in Stage 1.
 
 ## Components
 
 | Group | Reusable classes |
 | --- | --- |
 | Brand and navigation | `.logo`, `.site-header`, `.site-header__drawer`, `.lang-switch`, `.breadcrumb` |
-| Actions and status | `.btn`, `.text-link`, `.icon-btn`, `.pill-link`, `.badge`, `.badge--featured`, `.property-tag`, `.back-to-top` |
-| Forms and filtering | `.field`, `.toggle`, `.search-bar`, `.search-bar--extended`, `.filter-panel`, `.listing-toolbar`, `.filter-reset` |
-| Listings and detail | `.card-category`, `.card-property`, `.property-gallery`, `.gallery-video`, `.spec-list`, `.legal-note`, `.enquiry-card` |
-| Overlays and editorial | `.modal`, `.modal--lightbox`, `.card-testimonial`, `.site-footer`, `.site-footer--compact` |
+| Actions and status | `.btn`, `.text-link`, `.icon-btn`, `.pill-link`, `.badge`, `.badge--reserved`, `.badge--reduced`, `.price-old`, `.property-tag`, `.back-to-top` |
+| Forms and filtering | `.field`, `.toggle`, `.search-bar`, `.filter-toggle`, `.filter-panel`, `.listing-toolbar`, `.filter-reset` |
+| Listings and detail | `.card-category`, `.card-property`, `.property-mobile-hero`, `.property-mobile-meta`, `.property-gallery`, `.spec-list`, `.legal-note`, `.enquiry-card` |
+| Overlays and editorial | `.modal`, `.modal--lightbox`, `.lightbox__fixed-btn`, `.card-testimonial`, `.site-footer`, `.site-footer--compact` |
 
 Use the shared `#logo-mark` and 13 functional `#i-*` symbols in each standalone HTML document. Give icon-only controls an accessible name, provide visible keyboard focus, and keep form controls associated with their labels. The color catalogue reads HEX values from the actual CSS tokens.
 
@@ -54,7 +54,7 @@ From the project directory, run `./scripts/sync-tokens.ps1` after editing docume
 | `--color-field-line` | `#C4BEB5` | Input underline |
 | `--surface-page` | `var(--color-pure-white)` | Default page background |
 | `--surface-subtle` | `var(--color-soft-alabaster)` | Subtle panel & filter ground |
-| `--surface-linen` | `var(--color-light-linen)` | Warm transitional tag & featured ground |
+| `--surface-linen` | `var(--color-light-linen)` | Warm transitional tag ground |
 | `--surface-alt` | `var(--color-warm-ivory)` | Alternating sections |
 | `--surface-quote` | `var(--color-cream)` | Testimonials |
 | `--text-heading` | `var(--color-deep-navy)` | Headings |
