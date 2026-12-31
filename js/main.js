@@ -26,6 +26,7 @@
   const renderRentalSummary = (prop) => {
     if (prop.status !== 'for-rent') return '';
     const parts = [];
+    if (prop.cleaningFee) parts.push(`+ €${prop.cleaningFee} cleaning fee per stay`);
     if (prop.bedrooms > 0) parts.push(`${prop.bedrooms} ${prop.bedrooms === 1 ? 'bedroom' : 'bedrooms'}`);
     if (prop.maxGuests) parts.push(`Up to ${prop.maxGuests} guests`);
     if (prop.bathrooms > 0) parts.push(`${prop.bathrooms} ${prop.bathrooms === 1 ? 'bathroom' : 'bathrooms'}`);
@@ -473,10 +474,6 @@
       }
     }
 
-    const oldPriceHtml = prop.previousPriceDisplay
-      ? `<span class="price-old">${escapeHtml(prop.previousPriceDisplay)}</span>`
-      : '';
-
     return `
       <article class="card-property">
         <a class="card-property__media" href="${url}" aria-label="View ${escapeHtml(prop.title)}">
@@ -492,7 +489,6 @@
             <p class="card-property__location">${escapeHtml(prop.locationLabel)} &middot; Ref. ${escapeHtml(prop.ref)}</p>
             <div class="card-property__price-row">
               <p class="card-property__price ${prop.status === 'sold' ? 'card-property__price--sold' : ''}">${escapeHtml(prop.priceDisplay)}</p>
-              ${oldPriceHtml}
             </div>
           </div>
           <dl class="card-property__specs">${specs.join('')}</dl>
@@ -756,14 +752,13 @@
     }
     if (bcTitle) bcTitle.textContent = prop.title;
 
+    const galleryVariant = propertyDetail.getAttribute('data-gallery-variant') || 'classic';
+
     // Shared badges & price markup
     const badgesHtml = `<span class="badge ${badgeClassForStatus(prop.status)}">${escapeHtml(prop.statusLabel)}</span>${renderNoticeBadge(prop)}`;
-    const oldPriceHtml = prop.previousPriceDisplay
-      ? `<span class="price-old">${escapeHtml(prop.previousPriceDisplay)}</span>`
-      : '';
     const rentalSummary = renderRentalSummary(prop);
 
-    // Desktop Header
+    // Desktop Header (classic & bento variants hydrate existing markup)
     const badgeWrap = propertyDetail.querySelector('[data-prop-badges]');
     const refEl = propertyDetail.querySelector('[data-prop-ref]');
     const titleEl = propertyDetail.querySelector('[data-prop-title]');
@@ -775,7 +770,8 @@
     if (titleEl) titleEl.textContent = prop.title;
     if (locEl) locEl.textContent = prop.locationLabel;
     if (priceRowEl) {
-      priceRowEl.innerHTML = `${oldPriceHtml}<p class="property-header__price" data-prop-price>${escapeHtml(prop.priceDisplay)}</p>`;
+      const priceClass = galleryVariant === 'bento' ? 'property-bento__price' : 'property-header__price';
+      priceRowEl.innerHTML = `<p class="${priceClass}" data-prop-price>${escapeHtml(prop.priceDisplay)}</p>`;
     }
     if (rentalMetaEl) {
       rentalMetaEl.textContent = rentalSummary;
@@ -821,7 +817,7 @@
     const mobileRef = propertyDetail.querySelector('[data-mobile-ref]');
     const mobileRentalMeta = propertyDetail.querySelector('[data-mobile-rental-meta]');
     if (mobilePriceRow) {
-      mobilePriceRow.innerHTML = `<span class="property-mobile-meta__price">${escapeHtml(prop.priceDisplay)}</span>${oldPriceHtml}`;
+      mobilePriceRow.innerHTML = `<span class="property-mobile-meta__price">${escapeHtml(prop.priceDisplay)}</span>`;
     }
     if (mobileRef) mobileRef.textContent = `Ref. ${prop.ref}`;
     if (mobileRentalMeta) {
@@ -829,7 +825,7 @@
       mobileRentalMeta.hidden = !rentalSummary;
     }
 
-    // Desktop 3-photo gallery ONLY (no video tile on the page; video appears inside lightbox)
+    // Desktop 3-photo gallery (supports classic, bento and overlay variants; video opens in lightbox)
     const galleryEl = propertyDetail.querySelector('[data-prop-gallery]');
     if (galleryEl) {
       const lead = prop.images[0];
@@ -840,20 +836,67 @@
         ? `Photos & video (${totalCount})`
         : `View gallery (${totalCount})`;
 
-      galleryEl.innerHTML = `
-        <button class="gallery-tile gallery-tile--lead" type="button" data-open-lightbox="0" aria-label="Open photo 1 of ${totalCount} in fullscreen">
-          <img src="${escapeHtml(lead.src)}" alt="${escapeHtml(lead.alt)}" width="${lead.width}" height="${lead.height}" fetchpriority="high">
-          <span class="gallery-tile__pill"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-expand"/></svg>${escapeHtml(galleryBtnLabel)}</span>
-        </button>
-        <div class="property-gallery__stack">
-          <button class="gallery-tile gallery-tile--sub" type="button" data-open-lightbox="1" aria-label="Open photo 2 in fullscreen">
+      if (galleryVariant === 'bento') {
+        galleryEl.insertAdjacentHTML('beforeend', `
+          <button class="gallery-tile property-bento__lead" type="button" data-open-lightbox="0" aria-label="Open photo 1 of ${totalCount} in fullscreen">
+            <img src="${escapeHtml(lead.src)}" alt="${escapeHtml(lead.alt)}" width="${lead.width}" height="${lead.height}" fetchpriority="high">
+          </button>
+          <button class="gallery-tile property-bento__sub" type="button" data-open-lightbox="1" aria-label="Open photo 2 in fullscreen">
             <img src="${escapeHtml(sub1.src)}" alt="${escapeHtml(sub1.alt)}" width="${sub1.width}" height="${sub1.height}" loading="lazy">
           </button>
-          <button class="gallery-tile gallery-tile--sub" type="button" data-open-lightbox="2" aria-label="Open photo 3 in fullscreen">
+          <button class="gallery-tile property-bento__tall" type="button" data-open-lightbox="2" aria-label="Open photo 3 in fullscreen">
             <img src="${escapeHtml(sub2.src)}" alt="${escapeHtml(sub2.alt)}" width="${sub2.width}" height="${sub2.height}" loading="lazy">
+            <span class="gallery-tile__pill"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-expand"/></svg>${escapeHtml(galleryBtnLabel)}</span>
           </button>
-        </div>
-      `;
+        `);
+      } else if (galleryVariant === 'overlay') {
+        galleryEl.innerHTML = `
+          <div class="gallery-tile--overlay-lead">
+            <button class="gallery-tile__hit" type="button" data-open-lightbox="0" aria-label="Open photo 1 of ${totalCount} in fullscreen">
+              <img src="${escapeHtml(lead.src)}" alt="${escapeHtml(lead.alt)}" width="${lead.width}" height="${lead.height}" fetchpriority="high">
+              <span class="gallery-tile__veil" aria-hidden="true"></span>
+              <span class="gallery-tile__pill gallery-tile__pill--top"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-expand"/></svg>${escapeHtml(galleryBtnLabel)}</span>
+              <header class="gallery-tile__overlay">
+                <div class="gallery-tile__overlay-meta">
+                  <span class="property-mobile-hero__badges">${badgesHtml}</span>
+                  <span class="gallery-tile__ref">Ref. ${escapeHtml(prop.ref)}</span>
+                </div>
+                <h1 class="gallery-tile__title" id="property-title">${escapeHtml(prop.title)}</h1>
+                <div class="gallery-tile__meta-bottom">
+                  <span class="gallery-tile__location">${escapeHtml(prop.locationLabel)}</span>
+                  <div class="gallery-tile__price-group">
+                    <span class="gallery-tile__price">${escapeHtml(prop.priceDisplay)}</span>
+                    ${rentalSummary ? `<span class="gallery-tile__rental-meta">${escapeHtml(rentalSummary)}</span>` : ''}
+                  </div>
+                </div>
+              </header>
+            </button>
+          </div>
+          <div class="property-gallery__stack">
+            <button class="gallery-tile gallery-tile--sub" type="button" data-open-lightbox="1" aria-label="Open photo 2 in fullscreen">
+              <img src="${escapeHtml(sub1.src)}" alt="${escapeHtml(sub1.alt)}" width="${sub1.width}" height="${sub1.height}" loading="lazy">
+            </button>
+            <button class="gallery-tile gallery-tile--sub" type="button" data-open-lightbox="2" aria-label="Open photo 3 in fullscreen">
+              <img src="${escapeHtml(sub2.src)}" alt="${escapeHtml(sub2.alt)}" width="${sub2.width}" height="${sub2.height}" loading="lazy">
+            </button>
+          </div>
+        `;
+      } else {
+        galleryEl.innerHTML = `
+          <button class="gallery-tile gallery-tile--lead" type="button" data-open-lightbox="0" aria-label="Open photo 1 of ${totalCount} in fullscreen">
+            <img src="${escapeHtml(lead.src)}" alt="${escapeHtml(lead.alt)}" width="${lead.width}" height="${lead.height}" fetchpriority="high">
+            <span class="gallery-tile__pill"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-expand"/></svg>${escapeHtml(galleryBtnLabel)}</span>
+          </button>
+          <div class="property-gallery__stack">
+            <button class="gallery-tile gallery-tile--sub" type="button" data-open-lightbox="1" aria-label="Open photo 2 in fullscreen">
+              <img src="${escapeHtml(sub1.src)}" alt="${escapeHtml(sub1.alt)}" width="${sub1.width}" height="${sub1.height}" loading="lazy">
+            </button>
+            <button class="gallery-tile gallery-tile--sub" type="button" data-open-lightbox="2" aria-label="Open photo 3 in fullscreen">
+              <img src="${escapeHtml(sub2.src)}" alt="${escapeHtml(sub2.alt)}" width="${sub2.width}" height="${sub2.height}" loading="lazy">
+            </button>
+          </div>
+        `;
+      }
 
       galleryEl.addEventListener('click', (e) => {
         const lbBtn = e.target.closest('[data-open-lightbox]');
@@ -880,6 +923,7 @@
       ];
       if (prop.status === 'for-rent') {
         rows.push(['Nightly rate', prop.priceDisplay]);
+        if (prop.cleaningFeeDisplay) rows.push(['Cleaning fee', prop.cleaningFeeDisplay]);
         rows.push(['Bedrooms', prop.bedrooms > 0 ? String(prop.bedrooms) : '—']);
         if (prop.maxGuests) rows.push(['Max. guests', `Up to ${prop.maxGuests} guests`]);
         rows.push(['Bathrooms', prop.bathrooms > 0 ? String(prop.bathrooms) : '—']);

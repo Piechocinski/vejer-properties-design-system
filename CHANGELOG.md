@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Applied client feedback round 2:
+  - Added a separate fixed-per-stay `Cleaning fee` on rental detail pages (under the nightly price and as its own row in the technical specification table).
+  - Removed crossed-out previous prices (`previousPriceDisplay` / `.price-old`) on `REDUCED` properties so only the new price and `REDUCED` badge are shown.
+  - Removed the warm sand background from `.page-head` on `for-sale.html`, `for-rent.html`, `properties.html` and `contact.html` so breadcrumbs and page titles sit cleanly on pure white.
+  - Added two alternative desktop layouts for the Single Property view (leaving `property.html` intact for comparison): `property-box.html` (editorial Bento Box surrounded by 3 photos) and `property-overlay.html` (title, badges, location and price overlaid on the bottom-left of the lead photo).
 - Applied client feedback round 1 across all prototype views:
   - Kept a single compact search bar on the Homepage (`index.html`) with dynamic price options (`For Sale` purchase brackets vs `For Rent` nightly rates) routing to dedicated `for-sale.html` and `for-rent.html` listing pages.
   - Added dedicated `for-sale.html` and `for-rent.html` views with tailored filters (nightly rate limits and guest capacity for rentals) and collapsed-by-default mobile filter panel (`Filters` toggle with active count).

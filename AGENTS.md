@@ -85,7 +85,7 @@ Szczegółowe tokeny kolorów, typografii, odstępów i komponentów BEM znajduj
    * Na desktopie panel filtrów jest zawsze widoczny; na urządzeniach mobilnych (`<= 760px`) jest **domyślnie zwinięty** pod przyciskiem `Filters` (`.filter-toggle`) z licznikiem aktywnych filtrów.
    * Siatka kart w układzie **3 równych kolumn** na desktopie (2 kolumny na tablecie, 1 na telefonie).
 2. **Wyraźne komunikaty rynkowe zamiast `Featured`:**
-   * Mechanizm *Featured* został wycofany. W jego miejsce oferty mogą posiadać wyraźną plakietkę `RESERVED` (`.badge--reserved`) lub `REDUCED` (`.badge--reduced`, z przekreśloną poprzednią ceną `.price-old`).
+   * Mechanizm *Featured* został wycofany. W jego miejsce oferty mogą posiadać wyraźną plakietkę `RESERVED` (`.badge--reserved`) lub `REDUCED` (`.badge--reduced`, bez przekreślonej poprzedniej ceny — wyświetlana jest wyłącznie nowa cena).
 3. **Infinite scroll + przycisk powrotu na górę:**
    * Automatyczne doładowywanie kolejnych porcji ofert podczas przewijania (`IntersectionObserver`) oraz pływający przycisk *Back to top*.
 4. **Anatomia miniaturki nieruchomości (`.card-property`):**
@@ -108,7 +108,8 @@ Szczegółowe tokeny kolorów, typografii, odstępów i komponentów BEM znajduj
    * Zrezygnowano z map i ujawniania dokładnych ulic. Nieruchomości przypisywane są wyłącznie do strefy `Casco Antiguo / Old Town` albo `La Noria / New Town`.
 4. **Sekcja szczegółów technicznych:**
    * **Pola stałe:** `Numer referencyjny`, `Typ nieruchomości`, `Lokalizacja` (`Casco Antiguo / Old Town` lub `La Noria / New Town`), `Metraż`, `Sypialnie`, `Łazienki`, `Taras`, `Patio / Garden`.
-   * **Pola kontekstowe:** dla `Na wynajem` — `Nightly rate` i `Max. guests`; dla `Na sprzedaż` — `Klasa energetyczna (CEE)` oraz dyskretna nota prawna dot. ITP; opcjonalnie `Licencja turystyczna (VFT)`.
+   * **Pola kontekstowe:** dla `Na wynajem` — `Nightly rate`, `Cleaning fee` (stała jednorazowa opłata niezależna od długości pobytu) i `Max. guests`; dla `Na sprzedaż` — `Klasa energetyczna (CEE)` oraz dyskretna nota prawna dot. ITP; opcjonalnie `Licencja turystyczna (VFT)`.
+   * **Alternatywne warianty nagłówka/galerii do wyboru przez klienta:** oprócz klasycznego `property.html` utrzymujemy dwa warianty testowe z białym paskiem breadcrumbs: `property-box.html` (bento box z danymi oferty otoczony 3 zdjęciami) oraz `property-overlay.html` (dane oferty nałożone w lewym dolnym rogu głównego zdjęcia).
 5. **Kontakt z agentem przy ofercie:**
    * Dedykowany formularz kontaktowy (z automatycznie zaszytym tytułem i numerem `Ref.`) oraz klikalne numery telefonów (`tel:`).
 

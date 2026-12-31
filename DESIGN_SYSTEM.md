@@ -1,6 +1,6 @@
 # Vejer Properties — Design System
 
-Open `design-system.html` from the same directory as `index.html`, `for-sale.html`, `for-rent.html`, `properties.html`, `property.html` and `contact.html`. The baseline desktop target is 1440 px, with responsive breakpoints for tablet (`<= 1024px`) and mobile (`<= 760px`), and zero build step. A local HTTP server is recommended for testing clipboard access, video playback and browser behavior.
+Open `design-system.html` from the same directory as `index.html`, `for-sale.html`, `for-rent.html`, `properties.html`, `property.html`, `property-box.html`, `property-overlay.html` and `contact.html`. The baseline desktop target is 1440 px, with responsive breakpoints for tablet (`<= 1024px`) and mobile (`<= 760px`), and zero build step. A local HTTP server is recommended for testing clipboard access, video playback and browser behavior.
 
 ## Architecture
 
@@ -16,9 +16,9 @@ Open `design-system.html` from the same directory as `index.html`, `for-sale.htm
 | Group | Reusable classes |
 | --- | --- |
 | Brand and navigation | `.logo`, `.site-header`, `.site-header__drawer`, `.lang-switch`, `.breadcrumb` |
-| Actions and status | `.btn`, `.text-link`, `.icon-btn`, `.pill-link`, `.badge`, `.badge--reserved`, `.badge--reduced`, `.price-old`, `.property-tag`, `.back-to-top` |
+| Actions and status | `.btn`, `.text-link`, `.icon-btn`, `.pill-link`, `.badge`, `.badge--reserved`, `.badge--reduced`, `.property-tag`, `.back-to-top` |
 | Forms and filtering | `.field`, `.toggle`, `.search-bar`, `.filter-toggle`, `.filter-panel`, `.listing-toolbar`, `.filter-reset` |
-| Listings and detail | `.card-category`, `.card-property`, `.property-mobile-hero`, `.property-mobile-meta`, `.property-gallery`, `.spec-list`, `.legal-note`, `.enquiry-card` |
+| Listings and detail | `.card-category`, `.card-property`, `.property-crumb-bar`, `.property-bento`, `.property-gallery--overlay`, `.property-mobile-hero`, `.property-mobile-meta`, `.property-gallery`, `.spec-list`, `.legal-note`, `.enquiry-card` |
 | Overlays and editorial | `.modal`, `.modal--lightbox`, `.lightbox__fixed-btn`, `.card-testimonial`, `.site-footer`, `.site-footer--compact` |
 
 Use the shared `#logo-mark` and 13 functional `#i-*` symbols in each standalone HTML document. Give icon-only controls an accessible name, provide visible keyboard focus, and keep form controls associated with their labels. The color catalogue reads HEX values from the actual CSS tokens.
